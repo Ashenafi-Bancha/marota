@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { SectionLabel, SplitReveal } from "../components/Reveal";
+import { motion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
+import Scene from "../components/Scene";
+import { SplitReveal, headingClass } from "../components/Reveal";
 import { campusFrames } from "../content/site";
 
 function Sprockets() {
@@ -25,7 +26,7 @@ function Frame({ frame, i }) {
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
         <figcaption className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
-          <span className="display text-xl uppercase sm:text-2xl">{frame.caption}</span>
+          <span className="display text-lg uppercase sm:text-xl">{frame.caption}</span>
           <span className="font-mono text-[0.65rem] tracking-[0.2em] text-paper/60">{String(i + 1).padStart(2, "0")}A</span>
         </figcaption>
       </div>
@@ -60,15 +61,18 @@ export default function Campus() {
   const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
   const x = useTransform(smooth, [0, 1], [0, -distance]);
   const bar = useTransform(smooth, [0, 1], ["0%", "100%"]);
+  // The strip leans with scroll speed, like film pulled through a gate
+  const velocity = useVelocity(scrollYProgress);
+  const skew = useSpring(useTransform(velocity, [-2, 0, 2], [6, 0, -6], { clamp: true }), { stiffness: 200, damping: 30 });
 
   return (
-    <section id="campus" ref={section} className="relative" style={{ height: `calc(100vh + ${distance}px)` }}>
+    <Scene id="campus" index={3} title="Life at Marota" full>
+    <div ref={section} className="relative" style={{ height: `calc(100vh + ${distance}px)` }}>
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        <div className="mx-auto mb-10 flex w-full max-w-[1400px] items-end justify-between gap-6 px-5 sm:px-8">
+        <div className="mx-auto mb-10 flex w-full max-w-[1280px] items-end justify-between gap-6 px-6 sm:px-10">
           <div>
-            <SectionLabel index={3}>Life at Marota</SectionLabel>
             <SplitReveal
-              className="display mt-6 text-[clamp(2.4rem,5.5vw,5rem)] font-black uppercase"
+              className={headingClass}
               lines={[<>Every day is <span className="text-brand">on set.</span></>]}
             />
           </div>
@@ -80,7 +84,7 @@ export default function Campus() {
           </div>
         </div>
 
-        <motion.div ref={track} style={{ x }} className="w-max bg-paper/[0.06] py-1 will-change-transform">
+        <motion.div ref={track} style={{ x, skewX: skew }} className="w-max bg-paper/[0.06] py-1 will-change-transform">
           <div className="bg-[#111]">
             <Sprockets />
             <div className="flex gap-6 px-6 py-3">
@@ -92,6 +96,7 @@ export default function Campus() {
           </div>
         </motion.div>
       </div>
-    </section>
+    </div>
+    </Scene>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { brand, contact, navLinks, socials } from "../brand/brand";
 import { useSmoothScroll } from "./SmoothScroll";
@@ -13,6 +13,9 @@ export default function Nav() {
   const { scrollTo } = useSmoothScroll();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  // A red timeline along the top edge shows how far through the film you are
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -78,6 +81,11 @@ export default function Nav() {
             </button>
           </div>
         </nav>
+        <motion.div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand shadow-[0_0_12px_rgba(227,20,29,0.8)]"
+          style={{ scaleX: progress }}
+        />
       </header>
 
       <AnimatePresence>

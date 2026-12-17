@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 
 const ease = [0.22, 1, 0.36, 1];
 
-/** Headline that rises line-by-line out of a mask, like a title card. */
+/** Section heading that rises line-by-line out of a mask, like a title card. */
 export function SplitReveal({ lines, as = "h2", className = "", delay = 0, lineClassName = "" }) {
   // The visibility check sits on the heading itself: the masked lines start
   // clipped out of view, so they could never trigger it on their own.
@@ -24,6 +24,9 @@ export function SplitReveal({ lines, as = "h2", className = "", delay = 0, lineC
   );
 }
 
+/** Standard section heading size, used everywhere for consistency. */
+export const headingClass = "display text-[clamp(1.9rem,3.6vw,3.1rem)] font-black uppercase";
+
 /** Generic fade-and-rise for blocks of content. */
 export function FadeUp({ children, delay = 0, className = "", as = "div", y = 28 }) {
   const Comp = motion[as];
@@ -40,11 +43,27 @@ export function FadeUp({ children, delay = 0, className = "", as = "div", y = 28
   );
 }
 
-export function SectionLabel({ index, children }) {
+/** Image that wipes in like a shutter opening, settling from a slight zoom. */
+export function ImageReveal({ src, alt = "", className = "", imgClassName = "", delay = 0, direction = "left" }) {
+  const from = direction === "up" ? "inset(100% 0 0 0)" : "inset(0 100% 0 0)";
   return (
-    <p className="eyebrow">
-      <span className="text-brand">{String(index).padStart(2, "0")}</span>
-      <span>/ {children}</span>
-    </p>
+    <motion.div
+      className={`relative overflow-hidden ${className}`}
+      initial={{ clipPath: from }}
+      whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+      viewport={{ once: true, margin: "-12% 0px" }}
+      transition={{ duration: 1.3, ease, delay }}
+    >
+      <motion.img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className={`h-full w-full object-cover ${imgClassName}`}
+        initial={{ scale: 1.3 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, margin: "-12% 0px" }}
+        transition={{ duration: 1.8, ease, delay }}
+      />
+    </motion.div>
   );
 }

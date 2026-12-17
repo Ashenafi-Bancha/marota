@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Loader2, MapPin, Phone } from "lucide-react";
-import { SectionLabel, SplitReveal, FadeUp } from "../components/Reveal";
+import Scene from "../components/Scene";
+import { SplitReveal, FadeUp, headingClass } from "../components/Reveal";
 import { contact, socials, brand } from "../brand/brand";
 import { diplomaLevels, shortCourses } from "../content/site";
 
@@ -36,33 +37,32 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden">
+    <>
       {/* Registration banner — "Registration is open" in the poster's red */}
-      <div className="relative bg-brand py-5 text-paper">
+      <div className="relative overflow-hidden bg-brand py-4 text-paper">
         <div className="marquee-track" style={{ "--marquee-duration": "30s" }}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <span key={i} className="display flex items-center gap-8 pr-8 text-2xl font-black uppercase sm:text-4xl" aria-hidden={i > 0}>
-              Enrollment is open <span className="font-sans text-xl font-bold normal-case sm:text-3xl">ምዝገባ ጀምሯል</span> <span>✦</span>
+            <span key={i} className="display flex items-center gap-8 pr-8 text-xl font-black uppercase sm:text-3xl" aria-hidden={i > 0}>
+              Enrollment is open <span className="font-sans text-lg font-bold normal-case sm:text-2xl">ምዝገባ ጀምሯል</span> <span>✦</span>
             </span>
           ))}
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1400px] px-5 py-28 sm:px-8 md:py-36">
-        <SectionLabel index={8}>Contact & admissions</SectionLabel>
+      <Scene id="contact" index={8} title="Contact & admissions" tone="ink-2">
         <SplitReveal
-          className="display mt-8 text-[clamp(2.8rem,8vw,8rem)] font-black uppercase"
+          className={headingClass}
           lines={["Your story", <span key="s" className="text-brand">starts here.</span>]}
         />
 
-        <div className="mt-20 grid gap-16 lg:grid-cols-12">
+        <div className="mt-14 grid gap-14 lg:grid-cols-12">
           <FadeUp className="space-y-10 lg:col-span-5">
             <div>
               <p className="eyebrow">Call admissions</p>
               <div className="mt-4 space-y-1">
                 {contact.phones.map((p) => (
-                  <a key={p.href} href={p.href} className="display group flex items-center gap-3 text-4xl transition-colors hover:text-brand sm:text-5xl">
-                    <Phone size={26} className="text-brand" /> {p.label}
+                  <a key={p.href} href={p.href} className="display group flex items-center gap-3 text-2xl transition-colors hover:text-brand sm:text-3xl">
+                    <Phone size={20} className="text-brand" /> {p.label}
                   </a>
                 ))}
               </div>
@@ -101,7 +101,7 @@ export default function Contact() {
 
           <FadeUp delay={0.1} className="lg:col-span-7">
             <form onSubmit={submit} className="glass space-y-5 rounded-3xl p-6 sm:p-10">
-              <p className="display text-2xl uppercase">Ask about a program</p>
+              <p className="display text-xl uppercase">Ask about a program</p>
               <p className="-mt-2 text-sm text-mute">We reply by phone or email, usually within a day.</p>
               <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
               <div className="grid gap-5 sm:grid-cols-2">
@@ -148,7 +148,7 @@ export default function Contact() {
             </form>
           </FadeUp>
         </div>
-      </div>
-    </section>
+      </Scene>
+    </>
   );
 }

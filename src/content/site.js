@@ -22,12 +22,7 @@ import G8 from "../assets/gallery/marota8.jpg";
 import Building2 from "../assets/marota-building2.jpg";
 import Building3 from "../assets/marota-building3.jpg";
 
-import Camera from "../assets/camera.jpg";
-import CameraMen from "../assets/camera-men.jpg";
-import CameraFemale from "../assets/camera-female.jpg";
-import Programmer from "../assets/programmer.jpg";
-import Designer from "../assets/graphics-designer.jpg";
-import PcGroup from "../assets/pc-users-group.jpg";
+import OnSet from "../assets/about4.jpg";
 
 import { diplomaLevels, shortCourses } from "./courses.js";
 
@@ -108,8 +103,14 @@ export const testimonials = [
   },
 ];
 
-// Photos used in the 3D hero ring and the campus film strip
-export const heroFrames = [Camera, Programmer, CameraFemale, Designer, CameraMen, PcGroup, G2, G5];
+// Hero slideshow — real Marota photos, widest/sharpest first
+export const heroSlides = [
+  { src: OnSet, alt: "On set · classroom shoot", focus: "65% 50%", pan: "left" },
+  { src: G3, alt: "Class of creators", focus: "center" },
+  { src: G1, alt: "Campus life", focus: "center", pan: "left" },
+  { src: G4, alt: "In the lab", focus: "center" },
+  { src: G2, alt: "Graduation day", focus: "50% 35%", pan: "left" },
+];
 
 export const campusFrames = [
   { src: G2, caption: "Graduation day" },

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { SectionLabel } from "../components/Reveal";
+import Scene from "../components/Scene";
 import { testimonials } from "../content/site";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -18,16 +18,12 @@ export default function Voices() {
   const t = testimonials[i];
 
   return (
-    <section
-      className="relative mx-auto max-w-[1400px] px-5 py-28 sm:px-8 md:py-40"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <SectionLabel index={6}>Graduates</SectionLabel>
+    <Scene index={6} title="Graduates" tone="ink-2">
+      <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-12">
+      <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-9">
-          <span className="display block text-[7rem] leading-[0.6] text-brand sm:text-[10rem]" aria-hidden="true">“</span>
+          <span className="display block text-[5rem] leading-[0.6] text-brand sm:text-[7rem]" aria-hidden="true">“</span>
           <div className="relative min-h-[15rem] sm:min-h-[13rem]">
             <AnimatePresence mode="wait">
               <motion.blockquote
@@ -37,11 +33,11 @@ export default function Voices() {
                 exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
                 transition={{ duration: 0.8, ease }}
               >
-                <p className="italic-serif text-[clamp(1.7rem,3.4vw,3.2rem)] leading-[1.15] text-paper">{t.quote}</p>
+                <p className="italic-serif text-[clamp(1.4rem,2.6vw,2.3rem)] leading-[1.2] text-paper">{t.quote}</p>
                 <footer className="mt-8 flex items-center gap-4">
                   <img src={t.img} alt="" className="h-14 w-14 rounded-full object-cover ring-2 ring-brand" />
                   <div>
-                    <p className="display text-lg uppercase">{t.name}</p>
+                    <p className="display text-base uppercase">{t.name}</p>
                     <p className="text-sm text-mute">{t.role}</p>
                   </div>
                 </footer>
@@ -75,6 +71,7 @@ export default function Voices() {
           ))}
         </div>
       </div>
-    </section>
+      </div>
+    </Scene>
   );
 }

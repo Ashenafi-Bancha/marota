@@ -1,11 +1,12 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDownRight } from "lucide-react";
 import { brand } from "../brand/brand";
+import { heroSlides } from "../content/site";
 import { useSmoothScroll, usePrefersReducedMotion } from "../components/SmoothScroll";
 
-const HeroScene = lazy(() => import("../three/HeroScene.jsx"));
 const ease = [0.22, 1, 0.36, 1];
+const SLIDE_MS = 6500;
 
 function Timecode() {
   const [t, setT] = useState(0);
@@ -13,93 +14,138 @@ function Timecode() {
     const id = setInterval(() => setT((v) => v + 1), 1000 / 24);
     return () => clearInterval(id);
   }, []);
-  const f = t % 24;
-  const s = Math.floor(t / 24) % 60;
-  const m = Math.floor(t / 1440) % 60;
   const pad = (n) => String(n).padStart(2, "0");
-  return <span className="tabular-nums">00:{pad(m)}:{pad(s)}:{pad(f)}</span>;
+  return (
+    <span className="tabular-nums">
+      00:{pad(Math.floor(t / 1440) % 60)}:{pad(Math.floor(t / 24) % 60)}:{pad(t % 24)}
+    </span>
+  );
 }
 
 export default function Hero({ ready }) {
   const section = useRef(null);
-  const progress = useRef(0);
-  const [inView, setInView] = useState(true);
+  const [index, setIndex] = useState(0);
   const { scrollTo } = useSmoothScroll();
   const reduced = usePrefersReducedMotion();
 
+  // Slideshow: a slow push-in on each frame, then a cross-dissolve to the next
   useEffect(() => {
-    const el = section.current;
-    const onScroll = () => {
-      const h = el.offsetHeight || window.innerHeight;
-      progress.current = Math.min(Math.max(window.scrollY / h, 0), 1);
-    };
-    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0 });
-    io.observe(el);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
+    if (reduced) return undefined;
+    const id = setTimeout(() => setIndex((i) => (i + 1) % heroSlides.length), SLIDE_MS);
+    return () => clearTimeout(id);
+  }, [index, reduced]);
+
+  // Scroll: letterbox bars close in and the picture drifts like a camera tilt
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
+  const bars = useTransform(scrollYProgress, [0, 1], ["6vh", "22vh"]);
+  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
+  // Pointer: a gentle 3D parallax on the frame
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const rx = useSpring(useTransform(py, [-1, 1], [2.5, -2.5]), { stiffness: 60, damping: 20 });
+  const ry = useSpring(useTransform(px, [-1, 1], [-3.5, 3.5]), { stiffness: 60, damping: 20 });
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    px.set((e.clientX / window.innerWidth) * 2 - 1);
+    py.set((e.clientY / window.innerHeight) * 2 - 1);
+  };
 
   const show = ready ? "show" : "hidden";
   const rise = {
     hidden: { y: "110%" },
-    show: (i) => ({ y: "0%", transition: { duration: 1.3, ease, delay: 0.25 + i * 0.1 } }),
+    show: (i) => ({ y: "0%", transition: { duration: 1.2, ease, delay: 0.3 + i * 0.1 } }),
   };
-  const fade = {
-    hidden: { opacity: 0, y: 16 },
-    show: (i) => ({ opacity: 1, y: 0, transition: { duration: 1, ease, delay: 0.7 + i * 0.1 } }),
+  const appear = {
+    hidden: { opacity: 0, y: 14 },
+    show: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.9, ease, delay: 0.7 + i * 0.1 } }),
   };
+  const slide = heroSlides[index];
 
   return (
-    <section ref={section} id="top" className="relative h-[100svh] min-h-[640px] overflow-hidden">
-      {/* warm light behind the lens */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_68%_45%,rgb(227_20_29/0.16),transparent_70%)] max-md:bg-[radial-gradient(80%_45%_at_50%_35%,rgb(227_20_29/0.16),transparent_70%)]" />
+    <section
+      ref={section}
+      id="top"
+      onPointerMove={onMove}
+      className="relative h-[100svh] min-h-[620px] overflow-hidden bg-ink [perspective:1200px]"
+    >
+      {/* The picture */}
+      <motion.div className="absolute inset-[-3%]" style={{ y: imgY, rotateX: rx, rotateY: ry }}>
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={slide.src}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.6, ease: "easeInOut" }}
+          >
+            <motion.img
+              src={slide.src}
+              alt={slide.alt}
+              className="h-full w-full object-cover [filter:saturate(.7)_contrast(1.12)_brightness(.62)]"
+              style={{ objectPosition: slide.focus || "center" }}
+              initial={{ scale: 1.16, x: slide.pan === "left" ? "2%" : "-2%" }}
+              animate={{ scale: 1.02, x: "0%" }}
+              transition={{ duration: SLIDE_MS / 1000 + 1.6, ease: "linear" }}
+            />
+          </motion.div>
+        </AnimatePresence>
+      </motion.div>
 
-      <div className="absolute inset-0">
-        {!reduced && (
-          <Suspense fallback={null}>
-            <HeroScene progress={progress} active={inView} />
-          </Suspense>
-        )}
-      </div>
+      {/* Colour grade: crushed blacks, red light leak, vignette, anamorphic flare */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-ink/10" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/50" />
+      <div className="light-leak pointer-events-none absolute -right-1/4 top-0 h-full w-3/4 mix-blend-screen" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_85%_at_50%_45%,transparent_50%,rgb(0_0_0/0.75))]" />
+      <div className="flare pointer-events-none absolute inset-x-0 top-[38%] h-px" />
 
-      {/* scrim so the headline always reads over the 3D scene */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-ink/85 via-ink/45 to-transparent md:block" />
-      {/* cinematic vignette + bottom fade into page */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_55%,rgb(7_6_10/0.85))]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink to-transparent" />
+      {/* Letterbox bars */}
+      <motion.div className="absolute inset-x-0 top-0 z-20 bg-black" style={{ height: bars }} />
+      <motion.div className="absolute inset-x-0 bottom-0 z-20 bg-black" style={{ height: bars }} />
 
       {/* Viewfinder HUD */}
-      <div className="pointer-events-none absolute inset-4 hidden sm:block md:inset-8">
+      <motion.div
+        style={{ opacity: fade }}
+        className="pointer-events-none absolute inset-x-5 bottom-[calc(6vh+1rem)] top-[calc(6vh+5rem)] z-10 hidden sm:block md:inset-x-10"
+      >
         <span className="vf-corner left-0 top-0 border-l border-t" />
         <span className="vf-corner right-0 top-0 border-r border-t" />
         <span className="vf-corner bottom-0 left-0 border-b border-l" />
         <span className="vf-corner bottom-0 right-0 border-b border-r" />
-        <motion.div
-          className="absolute right-8 top-20 flex items-center gap-5 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-paper/70"
-          variants={fade}
-          initial="hidden"
-          animate={show}
-          custom={3}
-        >
+        <span className="absolute left-1/2 top-1/2 h-5 w-px -translate-x-1/2 -translate-y-1/2 bg-paper/40" />
+        <span className="absolute left-1/2 top-1/2 h-px w-5 -translate-x-1/2 -translate-y-1/2 bg-paper/40" />
+        <div className="absolute right-5 top-4 flex items-center gap-5 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-paper/75">
           <span className="flex items-center gap-2">
-            <span className="rec-dot h-2 w-2 rounded-full bg-red-500" /> Rec
+            <span className="rec-dot h-2 w-2 rounded-full bg-brand" /> Rec
           </span>
           <Timecode />
-          <span className="hidden md:inline">4K · 24fps · f/1.4</span>
-        </motion.div>
-      </div>
+          <span className="hidden md:inline">4K · 24fps · ISO 800</span>
+        </div>
+        <div className="absolute bottom-4 right-14 flex items-center gap-4 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-paper/75">
+          <AnimatePresence mode="wait">
+            <motion.span key={slide.alt} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              {slide.alt}
+            </motion.span>
+          </AnimatePresence>
+          <span className="text-brand">
+            {String(index + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")}
+          </span>
+        </div>
+      </motion.div>
 
-      {/* Headline */}
-      <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-5 pb-14 sm:px-8 md:justify-center md:pb-0">
-        <motion.p className="eyebrow mb-6" variants={fade} initial="hidden" animate={show} custom={0}>
-          {brand.city}, {brand.country} · Est. {brand.founded}
+      {/* Title card */}
+      <motion.div
+        style={{ y: textY, opacity: fade }}
+        className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col justify-end px-6 pb-[calc(6vh+4.5rem)] sm:px-10 md:justify-center md:pb-0"
+      >
+        <motion.p className="eyebrow mb-5" variants={appear} initial="hidden" animate={show} custom={0}>
+          {brand.city}, {brand.country}
         </motion.p>
 
-        <h1 className="display text-[clamp(3rem,9.5vw,9.5rem)] font-black uppercase">
+        <h1 className="display max-w-4xl text-[clamp(2.4rem,6vw,5.4rem)] font-black uppercase">
           <span className="block overflow-hidden">
             <motion.span className="block" variants={rise} initial="hidden" animate={show} custom={0}>
               Where <span className="text-brand">film</span>
@@ -107,49 +153,56 @@ export default function Hero({ ready }) {
           </span>
           <span className="block overflow-hidden">
             <motion.span className="block" variants={rise} initial="hidden" animate={show} custom={1}>
-              meets <span className="text-outline [-webkit-text-stroke:2px_var(--color-paper)]">code.</span>
+              meets <span className="text-outline [-webkit-text-stroke:1.5px_var(--color-paper)]">code.</span>
             </motion.span>
           </span>
         </h1>
 
         <motion.p
-          className="mt-7 max-w-xl text-base leading-relaxed text-paper/75 sm:text-lg"
-          variants={fade}
+          className="mt-6 max-w-lg text-base leading-relaxed text-paper/80 sm:text-[1.05rem]"
+          variants={appear}
           initial="hidden"
           animate={show}
           custom={1}
         >
-          {brand.name} trains the next generation of Ethiopian filmmakers, designers and software engineers —
-          hands-on, on set and at the keyboard.
+          Diploma and short-course training in cinematography, editing, design, web development and
+          networking — taught hands-on, on set and at the keyboard.
         </motion.p>
 
-        <motion.div className="mt-9 flex flex-wrap gap-3" variants={fade} initial="hidden" animate={show} custom={2}>
+        <motion.div className="mt-8 flex flex-wrap gap-3" variants={appear} initial="hidden" animate={show} custom={2}>
           <a href="#programs" onClick={(e) => { e.preventDefault(); scrollTo("#programs"); }} className="btn btn-primary group">
             Explore programs
-            <ArrowDownRight size={18} className="transition-transform duration-500 group-hover:rotate-[-45deg]" />
+            <ArrowDownRight size={17} className="transition-transform duration-500 group-hover:-rotate-45" />
           </a>
           <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }} className="btn btn-ghost">
             Visit the campus
           </a>
         </motion.div>
-      </div>
-
-      <motion.div
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
-        variants={fade}
-        initial="hidden"
-        animate={show}
-        custom={4}
-      >
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.35em] text-mute">Scroll</span>
-        <span className="relative h-12 w-px overflow-hidden bg-line">
-          <motion.span
-            className="absolute inset-x-0 top-0 h-1/2 bg-brand"
-            animate={{ y: ["-100%", "200%"] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </span>
       </motion.div>
+
+      {/* Slide progress — like a scrubber on a monitor */}
+      <div className="absolute bottom-[calc(6vh+1.25rem)] left-6 z-30 flex gap-2 sm:left-10 md:bottom-auto md:left-auto md:right-10 md:top-1/2 md:-translate-y-1/2 md:flex-col">
+        {heroSlides.map((s, i) => (
+          <button
+            key={s.src}
+            type="button"
+            onClick={() => setIndex(i)}
+            aria-label={`Show photo ${i + 1}: ${s.alt}`}
+            className="relative h-[3px] w-8 overflow-hidden bg-paper/25 md:h-8 md:w-[3px]"
+          >
+            {i === index && !reduced && (
+              <motion.span
+                key={index}
+                className="absolute inset-0 origin-top-left bg-brand"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
+              />
+            )}
+            {i < index && <span className="absolute inset-0 bg-paper/60" />}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

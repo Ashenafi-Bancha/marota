@@ -159,6 +159,31 @@
   animation: grain 0.9s steps(6) infinite;
 }
 
+/* Red light leak that drifts across the hero, like film exposed at the edge */
+.light-leak {
+  background: radial-gradient(45% 55% at 70% 40%, rgb(227 20 29 / 0.38), transparent 70%),
+    radial-gradient(30% 40% at 40% 70%, rgb(255 120 60 / 0.16), transparent 70%);
+  filter: blur(30px);
+  animation: leak 14s ease-in-out infinite alternate;
+}
+@keyframes leak {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { transform: translate3d(-18%, 8%, 0) scale(1.15); opacity: 0.55; }
+}
+
+/* Anamorphic lens flare: a thin horizontal streak that sweeps slowly */
+.flare {
+  background: linear-gradient(90deg, transparent, rgb(255 90 90 / 0.0) 20%, rgb(255 120 120 / 0.55) 50%, rgb(255 90 90 / 0) 80%, transparent);
+  box-shadow: 0 0 24px 2px rgb(227 20 29 / 0.35);
+  animation: flare 9s ease-in-out infinite;
+}
+@keyframes flare {
+  0%, 100% { transform: translateX(-30%) scaleX(0.6); opacity: 0; }
+  40%, 60% { opacity: 0.9; }
+  50% { transform: translateX(25%) scaleX(1); }
+}
+
 @keyframes grain {
   0% { transform: translate(0, 0); }
   20% { transform: translate(-6%, 4%); }
@@ -184,7 +209,9 @@
 @media (prefers-reduced-motion: reduce) {
   .grain,
   .marquee-track,
-  .rec-dot {
+  .rec-dot,
+  .light-leak,
+  .flare {
     animation: none !important;
   }
   *,

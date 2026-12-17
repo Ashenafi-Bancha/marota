@@ -1,15 +1,15 @@
-import { SectionLabel, SplitReveal, FadeUp } from "../components/Reveal";
+import Scene from "../components/Scene";
+import TiltCard from "../components/TiltCard";
+import { SplitReveal, FadeUp, headingClass } from "../components/Reveal";
 import { instructors } from "../content/site";
 
 export default function Mentors() {
   return (
-    <section id="mentors" className="relative bg-ink-2 py-28 md:py-36">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+    <Scene id="mentors" index={5} title="The crew">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionLabel index={5}>The crew</SectionLabel>
             <SplitReveal
-              className="display mt-8 text-[clamp(2.4rem,5.5vw,5rem)] font-black uppercase"
+              className={headingClass}
               lines={["Taught by people", <><span className="text-brand">who do the work.</span></>]}
             />
           </div>
@@ -22,6 +22,7 @@ export default function Mentors() {
           {instructors.map((p, i) => (
             <FadeUp key={p.name} delay={(i % 4) * 0.07}>
               <figure className="group">
+                <TiltCard className="!rounded-xl !border-0" max={6}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-ink-3">
                   <img
                     src={p.img}
@@ -32,15 +33,15 @@ export default function Mentors() {
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-80" />
                   <span className="absolute left-3 top-3 h-2 w-2 rounded-full bg-brand opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 </div>
+                </TiltCard>
                 <figcaption className="mt-4">
-                  <p className="display text-lg uppercase sm:text-xl">{p.name}</p>
+                  <p className="display text-base uppercase sm:text-lg">{p.name}</p>
                   <p className="mt-1 text-sm text-mute">{p.role}</p>
                 </figcaption>
               </figure>
             </FadeUp>
           ))}
         </div>
-      </div>
-    </section>
+    </Scene>
   );
 }

@@ -44,7 +44,7 @@ export default function Footer() {
       </div>
 
       <p
-        className="display pointer-events-none mt-16 select-none whitespace-nowrap text-center text-[18.5vw] font-black uppercase leading-[0.8] text-outline"
+        className="display pointer-events-none mt-16 select-none whitespace-nowrap text-center text-[15vw] font-black uppercase leading-[0.8] text-outline"
         aria-hidden="true"
       >
         Marota

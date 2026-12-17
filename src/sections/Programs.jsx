@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Clapperboard, Code2, Database, Laptop, MapPin, Monitor, Network, Palette, PenTool, Plus } from "lucide-react";
-import { SectionLabel, SplitReveal, FadeUp } from "../components/Reveal";
+import Scene from "../components/Scene";
+import { SplitReveal, FadeUp, headingClass } from "../components/Reveal";
 import TiltCard from "../components/TiltCard";
 import { diplomaLevels, shortCourses } from "../content/site";
 
@@ -35,7 +36,7 @@ function FieldCard({ course, index }) {
         </span>
         <span className="font-mono text-xs text-dim">0{index + 1}</span>
       </div>
-      <h4 className="display mt-6 text-2xl !leading-tight">{course.title}</h4>
+      <h4 className="display mt-5 text-xl !leading-tight">{course.title}</h4>
       <p className="mt-3 text-sm leading-relaxed text-paper/70">{course.description}</p>
       <ul className="mt-6 space-y-2 border-t border-line pt-5 text-sm text-paper/80">
         {shown.map((t) => (
@@ -82,7 +83,7 @@ function Diploma() {
                 i === level ? "border-brand/60 bg-brand/10" : "border-line hover:border-line-strong"
               }`}
             >
-              <span className={`display text-2xl lg:text-4xl ${i === level ? "text-brand" : "text-paper/40 group-hover:text-paper/70"}`}>
+              <span className={`display text-xl lg:text-3xl ${i === level ? "text-brand" : "text-paper/40 group-hover:text-paper/70"}`}>
                 {i + 1}
               </span>
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-paper/70">{l.level}</span>
@@ -115,16 +116,16 @@ function ShortCourses() {
           const Icon = icons[c.iconName] || Code2;
           return (
             <FadeUp key={c.title} delay={(i % 3) * 0.08}>
-              <TiltCard className="h-full p-7">
+              <TiltCard className="h-full p-6">
                 <div className="flex items-start justify-between">
                   <span className="grid h-12 w-12 place-items-center rounded-xl border border-brand/30 bg-brand/10 text-brand">
                     <Icon size={22} strokeWidth={1.6} />
                   </span>
-                  <span className="display text-5xl text-outline transition-colors duration-500 group-hover:text-brand/30">
+                  <span className="display text-4xl text-outline transition-colors duration-500 group-hover:text-brand/30">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h4 className="display mt-8 text-2xl !leading-tight">{c.title}</h4>
+                <h4 className="display mt-6 text-xl !leading-tight">{c.title}</h4>
                 <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-paper/70">{c.description}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {c.tools.slice(0, 4).map((t) => (
@@ -153,56 +154,52 @@ const tabs = [
 export default function Programs() {
   const [tab, setTab] = useState("diploma");
   return (
-    <section id="programs" className="relative bg-ink-2 py-28 md:py-40">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
-          <div>
-            <SectionLabel index={2}>Programs</SectionLabel>
-            <SplitReveal
-              className="display mt-8 text-[clamp(2.4rem,5.6vw,5.4rem)] font-black uppercase"
-              lines={[
-                "Two ways to learn.",
-                <>One standard: <span className="serif-accent">professional.</span></>,
-              ]}
-            />
-          </div>
-
-          <div role="tablist" aria-label="Program type" className="glass relative flex shrink-0 rounded-full p-1.5">
-            {tabs.map((t) => (
-              <button
-                key={t.id}
-                role="tab"
-                aria-selected={tab === t.id}
-                onClick={() => setTab(t.id)}
-                className="relative z-10 rounded-full px-5 py-3 text-left sm:px-7"
-              >
-                {tab === t.id && (
-                  <motion.span layoutId="tab-pill" className="absolute inset-0 -z-10 rounded-full bg-brand" transition={{ duration: 0.6, ease }} />
-                )}
-                <span className={`block text-sm font-semibold ${tab === t.id ? "text-ink" : "text-paper"}`}>{t.label}</span>
-                <span className={`block font-mono text-[0.62rem] uppercase tracking-[0.18em] ${tab === t.id ? "text-ink/70" : "text-mute"}`}>
-                  {t.meta}
-                </span>
-              </button>
-            ))}
-          </div>
+    <Scene id="programs" index={2} title="Programs" tone="ink-2">
+      <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div>
+          <SplitReveal
+            className={headingClass}
+            lines={["Two ways to learn.", <>One standard: <span className="text-brand">professional.</span></>]}
+          />
+          <p className="mt-5 max-w-lg text-paper/70">
+            Choose a full diploma pathway on campus, or a focused short course online or in person.
+          </p>
         </div>
 
-        <div className="mt-16">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={tab}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
+        <div role="tablist" aria-label="Program type" className="glass relative flex shrink-0 self-start rounded-full p-1.5 md:self-end">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className="relative z-10 rounded-full px-5 py-2.5 text-left sm:px-6"
             >
-              {tab === "diploma" ? <Diploma /> : <ShortCourses />}
-            </motion.div>
-          </AnimatePresence>
+              {tab === t.id && (
+                <motion.span layoutId="tab-pill" className="absolute inset-0 -z-10 rounded-full bg-brand" transition={{ duration: 0.6, ease }} />
+              )}
+              <span className="block text-sm font-semibold text-paper">{t.label}</span>
+              <span className={`block font-mono text-[0.6rem] uppercase tracking-[0.18em] ${tab === t.id ? "text-paper/80" : "text-mute"}`}>
+                {t.meta}
+              </span>
+            </button>
+          ))}
         </div>
       </div>
-    </section>
+
+      <div className="mt-14">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, filter: "blur(6px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, filter: "blur(6px)" }}
+            transition={{ duration: 0.45 }}
+          >
+            {tab === "diploma" ? <Diploma /> : <ShortCourses />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </Scene>
   );
 }

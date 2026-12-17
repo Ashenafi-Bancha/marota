@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
-import { SectionLabel, SplitReveal } from "../components/Reveal";
+import Scene from "../components/Scene";
+import { SplitReveal, headingClass } from "../components/Reveal";
 import { faqs } from "../content/site";
 
 export default function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="mx-auto grid max-w-[1400px] gap-12 px-5 py-28 sm:px-8 md:py-36 lg:grid-cols-12">
+    <Scene index={7} title="Questions">
+    <div className="grid gap-12 lg:grid-cols-12">
       <div className="lg:col-span-4">
-        <SectionLabel index={7}>Questions</SectionLabel>
-        <SplitReveal className="display mt-8 text-[clamp(2.4rem,4.6vw,4.2rem)] font-black uppercase" lines={["Good", <span key="q" className="text-brand">questions.</span>]} />
+        <SplitReveal className={headingClass} lines={["Good", <span key="q" className="text-brand">questions.</span>]} />
       </div>
       <div className="lg:col-span-8">
         {faqs.map((f, i) => {
@@ -21,9 +22,9 @@ export default function Faq() {
                 type="button"
                 onClick={() => setOpen(isOpen ? -1 : i)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-6 py-7 text-left"
+                className="flex w-full items-center justify-between gap-6 py-6 text-left"
               >
-                <span className="display text-xl sm:text-2xl">{f.q}</span>
+                <span className="display text-base sm:text-lg">{f.q}</span>
                 <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-all duration-500 ${isOpen ? "rotate-45 border-brand bg-brand text-paper" : "border-line-strong"}`}>
                   <Plus size={18} />
                 </span>
@@ -45,6 +46,7 @@ export default function Faq() {
           );
         })}
       </div>
-    </section>
+    </div>
+    </Scene>
   );
 }
