@@ -3,7 +3,6 @@ import { contact, navLinks } from "../brand/brand";
 import { useLang } from "../i18n/LanguageProvider";
 import { MapPin, Phone } from "lucide-react";
 import SocialIcons from "./SocialIcons";
-import { navIcons } from "./navIcons";
 import Wordmark from "./Wordmark";
 
 export default function Footer() {
@@ -22,17 +21,13 @@ export default function Footer() {
         <div className="md:col-span-3">
           <p className="eyebrow">{f.explore}</p>
           <ul className="mt-5 grid grid-cols-1 gap-1">
-            {navLinks.map((l) => {
-              const Icon = navIcons[l.key];
-              return (
-                <li key={l.href}>
-                  <Link to={`/${l.href}`} className="group flex items-center gap-3 py-1.5 text-paper/80 transition-colors hover:text-brand">
-                    {Icon && <Icon size={16} strokeWidth={1.8} className="text-brand/80 transition-transform duration-300 group-hover:scale-110" />}
-                    {t.nav.links[l.key]}
-                  </Link>
-                </li>
-              );
-            })}
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <Link to={`/${l.href}`} className="block py-1.5 text-paper/80 transition-colors hover:text-brand">
+                  {t.nav.links[l.key]}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div className="md:col-span-4">
