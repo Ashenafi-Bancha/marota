@@ -14,11 +14,12 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-ink-2 pt-20">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 sm:px-8 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-5">
-          <Wordmark size="lg" />
+          <Wordmark size="lg" nameOnly />
           <p className="mt-6 max-w-sm text-paper/80">{f.slogan}</p>
           <p className="mt-1 text-sm text-mute">{f.sloganAlt}</p>
+          <SocialIcons className="mt-7" />
         </div>
-        <div className="md:col-span-2">
+        <div className="md:col-span-3">
           <p className="eyebrow">{f.explore}</p>
           <ul className="mt-5 grid grid-cols-1 gap-1">
             {navLinks.map((l) => {
@@ -34,11 +35,7 @@ export default function Footer() {
             })}
           </ul>
         </div>
-        <div className="md:col-span-2">
-          <p className="eyebrow">{f.follow}</p>
-          <SocialIcons className="mt-5" size="sm" />
-        </div>
-        <div className="md:col-span-3">
+        <div className="md:col-span-4">
           <p className="eyebrow">{f.admissions}</p>
           <ul className="mt-5 space-y-3 text-paper/80">
             {contact.phones.map((p) => (

@@ -2,7 +2,7 @@ import Seal from "../assets/logo-seal.png";
 import { useLang } from "../i18n/LanguageProvider";
 
 /** Marota wordmark: the college seal + MAROTA | FILM & SOFTWARE COLLEGE, after the official poster. */
-export default function Wordmark({ size = "md" }) {
+export default function Wordmark({ size = "md", nameOnly = false }) {
   const big = size === "lg";
   const { t } = useLang();
   return (
@@ -19,13 +19,13 @@ export default function Wordmark({ size = "md" }) {
       >
         {t.wordmark.name}
       </span>
-      <span className={`${big ? "h-10 sm:h-12" : "h-8 sm:h-9"} w-[1.5px] bg-paper/35`} />
-      <span
+      {!nameOnly && <span className={`${big ? "h-10 sm:h-12" : "h-8 sm:h-9"} w-[1.5px] bg-paper/35`} />}
+      {!nameOnly && <span
         className={`display ${big ? "text-xs sm:text-base" : "text-[0.7rem] sm:text-[0.8rem]"} font-black uppercase leading-[1.1] tracking-[0.03em]`}
       >
         <span className="block whitespace-nowrap text-brand-soft">{t.wordmark.line1}</span>
         <span className="block whitespace-nowrap text-paper">{t.wordmark.line2}</span>
-      </span>
+      </span>}
     </span>
   );
 }
