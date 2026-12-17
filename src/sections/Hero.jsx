@@ -22,6 +22,59 @@ function Timecode() {
   );
 }
 
+// The looping camera move, shared by the phone frame and the full-screen picture
+const cameraMove = (reduced) =>
+  reduced
+    ? { scale: 1.04, x: "0%", y: "0%", opacity: 1 }
+    : {
+        scale: [1.22, 1.04],
+        x: ["3%", "-2.5%"],
+        y: ["1.5%", "-1%"],
+        opacity: 1,
+        transition: {
+          scale: { duration: MOVE_S, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
+          x: { duration: MOVE_S, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
+          y: { duration: MOVE_S * 0.8, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
+          opacity: { duration: 1.8, ease: "easeOut" },
+        },
+      };
+
+/** Phones: the photo sits full width above the title, framed like a camera monitor. */
+function PhoneShot({ shot, reduced }) {
+  return (
+    <div className="relative mt-[4.5rem] md:hidden">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink-3">
+        <motion.img
+          src={shot.src}
+          alt={shot.alt}
+          fetchPriority="high"
+          className="h-full w-full object-cover [filter:saturate(.8)_contrast(1.1)_brightness(.85)]"
+          style={{ objectPosition: shot.focus }}
+          initial={{ scale: 1.22, x: "3%", y: "1.5%", opacity: 0 }}
+          animate={cameraMove(reduced)}
+        />
+        <div className="light-leak pointer-events-none absolute -right-1/3 top-0 h-full w-full mix-blend-screen" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_55%,rgb(0_0_0/0.6))]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
+        {/* Thin letterbox and a monitor overlay */}
+        <div className="absolute inset-x-0 top-0 h-[6%] bg-black" />
+        <div className="pointer-events-none absolute inset-x-3 bottom-[10%] top-[calc(6%+0.75rem)]">
+          <span className="vf-corner left-0 top-0 border-l border-t" />
+          <span className="vf-corner right-0 top-0 border-r border-t" />
+          <span className="vf-corner bottom-0 left-0 border-b border-l" />
+          <span className="vf-corner bottom-0 right-0 border-b border-r" />
+          <div className="absolute left-3 top-2.5 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.15em] text-paper/85">
+            <span className="flex items-center gap-1.5">
+              <span className="rec-dot h-2 w-2 rounded-full bg-brand" /> Rec
+            </span>
+            <Timecode />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Hero({ ready }) {
   const section = useRef(null);
   const { scrollTo } = useSmoothScroll();
@@ -64,9 +117,12 @@ export default function Hero({ ready }) {
       ref={section}
       id="top"
       onPointerMove={onMove}
-      className="relative h-[100svh] min-h-[620px] overflow-hidden bg-ink [perspective:1200px]"
+      className="relative overflow-hidden bg-ink [perspective:1200px] md:h-[100svh] md:min-h-[620px]"
     >
-      {/* The picture */}
+      <PhoneShot shot={heroShot} reduced={reduced} />
+
+      {/* Tablet and up: the picture fills the screen behind the title */}
+      <div className="hidden md:block">
       <motion.div className="absolute inset-[-3%]" style={{ y: imgY, rotateX: rx, rotateY: ry }}>
         <motion.img
           src={heroShot.src}
@@ -75,22 +131,7 @@ export default function Hero({ ready }) {
           className="h-full w-full object-cover [filter:saturate(.7)_contrast(1.12)_brightness(.62)]"
           style={{ objectPosition: heroShot.focus }}
           initial={{ scale: 1.22, x: "3%", y: "1.5%", opacity: 0 }}
-          animate={
-            reduced
-              ? { scale: 1.04, x: "0%", y: "0%", opacity: 1 }
-              : {
-                  scale: [1.22, 1.04],
-                  x: ["3%", "-2.5%"],
-                  y: ["1.5%", "-1%"],
-                  opacity: 1,
-                  transition: {
-                    scale: { duration: MOVE_S, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
-                    x: { duration: MOVE_S, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
-                    y: { duration: MOVE_S * 0.8, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
-                    opacity: { duration: 1.8, ease: "easeOut" },
-                  },
-                }
-          }
+          animate={cameraMove(reduced)}
         />
       </motion.div>
 
@@ -104,11 +145,12 @@ export default function Hero({ ready }) {
       {/* Letterbox bars */}
       <motion.div className="absolute inset-x-0 top-0 z-20 bg-black" style={{ height: bars }} />
       <motion.div className="absolute inset-x-0 bottom-0 z-20 bg-black" style={{ height: bars }} />
+      </div>
 
       {/* Viewfinder HUD */}
       <motion.div
         style={{ opacity: fade }}
-        className="pointer-events-none absolute inset-x-5 bottom-[calc(6vh+1rem)] top-[calc(6vh+5rem)] z-10 hidden sm:block md:inset-x-10"
+        className="pointer-events-none absolute inset-x-5 bottom-[calc(6vh+1rem)] top-[calc(6vh+5rem)] z-10 hidden md:block md:inset-x-10"
       >
         <span className="vf-corner left-0 top-0 border-l border-t" />
         <span className="vf-corner right-0 top-0 border-r border-t" />
@@ -132,7 +174,7 @@ export default function Hero({ ready }) {
       {/* Title card */}
       <motion.div
         style={{ y: textY, opacity: fade }}
-        className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col justify-end px-6 pb-[calc(6vh+4.5rem)] sm:px-10 md:justify-center md:pb-0"
+        className="relative z-10 mx-auto flex max-w-[1280px] flex-col px-5 pb-14 pt-6 sm:px-10 md:h-full md:justify-center md:py-0"
       >
         <motion.p className="eyebrow mb-5" variants={appear} initial="hidden" animate={show} custom={0}>
           {h.place}
@@ -190,12 +232,12 @@ export default function Hero({ ready }) {
           {h.intro}
         </motion.p>
 
-        <motion.div className="mt-8 flex flex-wrap gap-3" variants={appear} initial="hidden" animate={show} custom={3}>
-          <a href="#programs" onClick={(e) => { e.preventDefault(); scrollTo("#programs"); }} className="btn btn-primary group">
+        <motion.div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" variants={appear} initial="hidden" animate={show} custom={3}>
+          <a href="#programs" onClick={(e) => { e.preventDefault(); scrollTo("#programs"); }} className="btn btn-primary group justify-center">
             {h.cta1}
             <ArrowDownRight size={17} className="transition-transform duration-500 group-hover:-rotate-45" />
           </a>
-          <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }} className="btn btn-ghost">
+          <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }} className="btn btn-ghost justify-center">
             {h.cta2}
           </a>
         </motion.div>

@@ -49,20 +49,20 @@ export default function About() {
               direction="up"
             />
           </motion.div>
-          <span className="absolute left-4 top-4 rounded-full bg-ink/75 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.2em] backdrop-blur">
+          <span className="absolute left-4 top-4 rounded-full bg-ink/75 px-3 py-1 font-mono text-[0.7rem] uppercase tracking-[0.2em] backdrop-blur">
             {a.frame}
           </span>
         </div>
       </div>
 
-      <div className="mt-28 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+      <div className="mt-24 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 md:mt-28 md:grid-cols-4">
         {c.stats.map((s, i) => (
-          <FadeUp key={i} delay={i * 0.08} className="bg-ink px-6 py-8">
-            <p className="display text-4xl sm:text-5xl">
+          <FadeUp key={i} delay={i * 0.08} className="flex items-center justify-between gap-4 bg-ink px-5 py-5 sm:block sm:px-6 sm:py-8">
+            <p className="display text-3xl sm:text-5xl">
               <Counter to={s.value} />
               <span className="text-brand">{s.suffix}</span>
             </p>
-            <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-mute">{s.label}</p>
+            <p className="text-right font-mono text-xs uppercase tracking-[0.18em] text-mute sm:mt-2 sm:text-left sm:text-[0.7rem] sm:tracking-[0.22em]">{s.label}</p>
           </FadeUp>
         ))}
       </div>

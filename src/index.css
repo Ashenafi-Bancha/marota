@@ -235,3 +235,13 @@ html:lang(am) .italic-serif {
   font-family: var(--font-sans);
   font-style: normal;
 }
+
+/* Phones: tighter buttons and eyebrows so nothing wraps awkwardly */
+@media (max-width: 639px) {
+  .btn {
+    padding: 0.9rem 1.3rem;
+  }
+  .eyebrow {
+    letter-spacing: 0.16em;
+  }
+}

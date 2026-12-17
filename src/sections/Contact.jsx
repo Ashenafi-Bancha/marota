@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, Loader2, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import SocialIcons from "../components/SocialIcons";
 import Scene from "../components/Scene";
 import { SplitReveal, FadeUp, headingClass } from "../components/Reveal";
@@ -82,8 +82,8 @@ export default function Contact() {
             </div>
             <div>
               <p className="eyebrow">{k.visit}</p>
-              <a href={contact.mapLink} target="_blank" rel="noreferrer" className="mt-4 flex items-start gap-3 text-xl hover:text-brand">
-                <MapPin size={22} className="mt-1 shrink-0 text-brand" />
+              <a href={contact.mapLink} target="_blank" rel="noreferrer" className="mt-4 flex items-start gap-3 text-lg hover:text-brand sm:text-xl">
+                <MapPin size={20} className="mt-1 shrink-0 text-brand" />
                 <span>
                   {k.address}
                   <span className="mt-1 block text-base text-mute">{k.addressAlt}</span>
@@ -92,7 +92,9 @@ export default function Contact() {
             </div>
             <div>
               <p className="eyebrow">{k.emailSocial}</p>
-              <a href={`mailto:${contact.email}`} className="mt-4 block text-lg hover:text-brand">{contact.email}</a>
+              <a href={`mailto:${contact.email}`} className="mt-4 flex items-center gap-3 break-all text-base hover:text-brand sm:text-lg">
+                <Mail size={20} className="shrink-0 text-brand" /> {contact.email}
+              </a>
               <SocialIcons className="mt-5" />
             </div>
             <div className="overflow-hidden rounded-2xl border border-line">

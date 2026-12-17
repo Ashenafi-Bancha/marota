@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
+import { Images } from "lucide-react";
+import { useSmoothScroll } from "../components/SmoothScroll";
 import Scene from "../components/Scene";
 import { SplitReveal, headingClass } from "../components/Reveal";
 import { useLang } from "../i18n/LanguageProvider";
@@ -37,6 +39,56 @@ function Frame({ frame, i }) {
   );
 }
 
+/** Phones: the strip turns upright, a vertical reel with sprocket holes down both edges. */
+function MobileReel({ frames, t }) {
+  const { scrollTo } = useSmoothScroll();
+  const holes = (
+    <div className="flex w-6 shrink-0 flex-col items-center gap-3 overflow-hidden py-3" aria-hidden="true">
+      {Array.from({ length: 60 }).map((_, i) => (
+        <span key={i} className="h-4 w-3 shrink-0 rounded-[3px] bg-ink" />
+      ))}
+    </div>
+  );
+  return (
+    <div className="px-5 pb-16 pt-14 sm:px-8">
+      <SplitReveal className={headingClass} lines={[<>{t.campus.hPre}<span className="text-brand">{t.campus.hEm}</span></>]} />
+      <div className="mt-8 flex overflow-hidden rounded-md bg-[#111]">
+        {holes}
+        <div className="flex min-w-0 flex-1 flex-col gap-4 py-4">
+          {frames.map((f, i) => (
+            <motion.figure
+              key={i}
+              className="relative overflow-hidden rounded-sm bg-ink-3"
+              initial={{ opacity: 0, y: 40, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-10% 0px" }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <img src={f.src} alt={f.caption} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
+              <figcaption className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3">
+                <span className="display text-base uppercase">{f.caption}</span>
+                <span className="font-mono text-[0.7rem] tracking-[0.15em] text-paper/70">{String(i + 1).padStart(2, "0")}A</span>
+              </figcaption>
+            </motion.figure>
+          ))}
+        </div>
+        {holes}
+      </div>
+      <a
+        href="#gallery"
+        onClick={(e) => {
+          e.preventDefault();
+          scrollTo("#gallery");
+        }}
+        className="btn btn-ghost mt-6 w-full justify-center"
+      >
+        <Images size={18} className="text-brand" /> {t.campus.more}
+      </a>
+    </div>
+  );
+}
+
 export default function Campus() {
   const section = useRef(null);
   const track = useRef(null);
@@ -68,7 +120,10 @@ export default function Campus() {
 
   return (
     <Scene id="campus" index={3} title={t.titles.campus} full>
-    <div ref={section} className="relative" style={{ height: `calc(100vh + ${distance}px)` }}>
+    <div className="md:hidden">
+      <MobileReel frames={c.campusFrames.slice(0, 5)} t={t} />
+    </div>
+    <div ref={section} className="relative hidden md:block" style={{ height: `calc(100vh + ${distance}px)` }}>
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-10 flex w-full max-w-[1280px] items-end justify-between gap-6 px-6 sm:px-10">
           <div>

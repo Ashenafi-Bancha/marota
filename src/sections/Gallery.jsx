@@ -7,10 +7,11 @@ import { galleryCategories } from "../content/site";
 import { useLang } from "../i18n/LanguageProvider";
 
 const ease = [0.22, 1, 0.36, 1];
+// Mosaic shapes apply from tablet up; on phones every photo gets its own full-width row
 const span = {
-  big: "col-span-2 row-span-2",
-  wide: "col-span-2",
-  tall: "row-span-2",
+  big: "md:col-span-2 md:row-span-2",
+  wide: "md:col-span-2",
+  tall: "md:row-span-2",
   normal: "",
 };
 const pad = (n) => String(n).padStart(2, "0");
@@ -132,11 +133,11 @@ function Projector({ photos, index, onClose, onStep }) {
               transition={{ duration: 0.35 }}
             >
               {photo.caption}
-              <span className="ml-3 font-mono text-[0.6rem] tracking-[0.25em] text-brand">{g.cats[photo.category]}</span>
+              <span className="ml-3 font-mono text-[0.68rem] tracking-[0.2em] text-brand">{g.cats[photo.category]}</span>
             </motion.p>
           </AnimatePresence>
           <p className="hidden font-mono text-[0.6rem] uppercase tracking-[0.25em] text-mute sm:block">{g.keys}</p>
-          <p className="font-mono text-[0.6rem] uppercase tracking-[0.25em] text-mute sm:hidden">{g.swipe}</p>
+          <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-mute sm:hidden">{g.swipe}</p>
         </div>
       </motion.div>
     </motion.div>
@@ -172,13 +173,13 @@ function Tile({ photo, n, onOpen }) {
         <span className="vf-corner bottom-0 left-0 border-b border-l !border-brand" />
         <span className="vf-corner bottom-0 right-0 border-b border-r !border-brand" />
       </span>
-      <span className="absolute left-4 top-3 font-mono text-[0.6rem] tracking-[0.25em] text-paper/70">{pad(n)}A</span>
+      <span className="absolute left-4 top-3 font-mono text-[0.7rem] tracking-[0.2em] text-paper/75">{pad(n)}A</span>
       <span className="absolute right-4 top-3 grid h-8 w-8 translate-y-2 place-items-center rounded-full bg-brand text-paper opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
         <Maximize2 size={14} />
       </span>
       <span className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-3">
-        <span className="display text-xs uppercase sm:text-sm">{photo.caption}</span>
-        <span className="hidden font-mono text-[0.55rem] uppercase tracking-[0.25em] text-brand sm:inline">{t.gallery.cats[photo.category]}</span>
+        <span className="display text-sm uppercase">{photo.caption}</span>
+        <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-brand">{t.gallery.cats[photo.category]}</span>
       </span>
     </motion.button>
   );
@@ -233,7 +234,7 @@ export default function Gallery() {
       </div>
 
       <LayoutGroup>
-        <motion.div layout className="grid grid-flow-dense auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[190px] md:grid-cols-4 md:gap-4 lg:auto-rows-[220px]">
+        <motion.div layout className="grid grid-flow-dense auto-rows-[230px] grid-cols-1 gap-4 sm:auto-rows-[300px] md:auto-rows-[190px] md:grid-cols-4 lg:auto-rows-[220px]">
           <AnimatePresence mode="popLayout">
             {shown.map((p, i) => (
               <Tile key={p.src} photo={p} n={galleryPhotos.indexOf(p) + 1} onOpen={() => setOpen(i)} />

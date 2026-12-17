@@ -19,12 +19,12 @@ export default function Mentors() {
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-y-10 sm:mt-16 sm:grid-cols-2 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
           {c.instructors.map((p, i) => (
             <FadeUp key={p.name} delay={(i % 4) * 0.07}>
               <figure className="group">
                 <TiltCard className="!rounded-xl !border-0" max={6}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-ink-3">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-ink-3 max-sm:aspect-square">
                   <img
                     src={p.img}
                     alt={p.name}

@@ -38,14 +38,14 @@ export default function Scene({ id, index, title, tone = "ink", children, classN
   return (
     <section id={id} ref={ref} className={`relative ${bg} ${className}`}>
       <div className="border-y border-line">
-        <div className="mx-auto flex max-w-[1280px] items-center gap-4 px-6 py-3 sm:px-10">
+        <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-5 py-3 sm:gap-4 sm:px-10">
           <Clapper clap={inView} />
-          <span className="font-mono text-[0.68rem] uppercase tracking-[0.25em] text-brand">
+          <span className="shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-brand sm:tracking-[0.25em]">
             {t.scene.scene} {String(index).padStart(2, "0")}
           </span>
           <span className="h-3 w-px bg-line-strong" />
           <motion.span
-            className="font-mono text-[0.68rem] uppercase tracking-[0.25em] text-paper/80"
+            className="truncate font-mono text-[0.72rem] uppercase tracking-[0.2em] text-paper/80 sm:tracking-[0.25em]"
             initial={{ opacity: 0, x: -8 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, ease, delay: 0.3 }}
@@ -57,7 +57,7 @@ export default function Scene({ id, index, title, tone = "ink", children, classN
           </span>
         </div>
       </div>
-      {full ? children : <div className="mx-auto max-w-[1280px] px-6 py-20 sm:px-10 md:py-28">{children}</div>}
+      {full ? children : <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-10 sm:py-20 md:py-28">{children}</div>}
     </section>
   );
 }

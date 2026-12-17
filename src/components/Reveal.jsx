@@ -25,7 +25,7 @@ export function SplitReveal({ lines, as = "h2", className = "", delay = 0, lineC
 }
 
 /** Standard section heading size, used everywhere for consistency. */
-export const headingClass = "display text-[clamp(1.9rem,3.6vw,3.1rem)] font-black uppercase";
+export const headingClass = "display text-[clamp(1.75rem,3.6vw,3.1rem)] font-black uppercase";
 
 /** Generic fade-and-rise for blocks of content. */
 export function FadeUp({ children, delay = 0, className = "", as = "div", y = 28 }) {

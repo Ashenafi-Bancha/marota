@@ -75,18 +75,18 @@ function Diploma() {
         <p className="mt-3 text-sm leading-relaxed text-paper/70">
           {t.programs.blurb(diplomaLevels.length)}
         </p>
-        <div role="tablist" aria-label={t.programs.levelLabel} className="mt-8 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
+        <div role="tablist" aria-label={t.programs.levelLabel} className="mt-6 flex flex-col gap-2 lg:mt-8">
           {diplomaLevels.map((l, i) => (
             <button
               key={i}
               role="tab"
               aria-selected={i === level}
               onClick={() => setLevel(i)}
-              className={`group relative flex shrink-0 items-center gap-4 rounded-full border px-5 py-3 text-left transition-all duration-500 lg:rounded-xl lg:px-5 lg:py-4 ${
+              className={`group relative flex w-full items-center gap-4 rounded-xl border px-5 py-3 text-left transition-all duration-500 lg:py-4 ${
                 i === level ? "border-brand/60 bg-brand/10" : "border-line hover:border-line-strong"
               }`}
             >
-              <span className={`display text-xl lg:text-3xl ${i === level ? "text-brand" : "text-paper/40 group-hover:text-paper/70"}`}>
+              <span className={`display w-6 text-2xl lg:text-3xl ${i === level ? "text-brand" : "text-paper/40 group-hover:text-paper/70"}`}>
                 {i + 1}
               </span>
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-paper/70">{l.level}</span>
@@ -171,20 +171,20 @@ export default function Programs() {
           </p>
         </div>
 
-        <div role="tablist" aria-label={pr.typeLabel} className="glass relative flex shrink-0 self-start rounded-full p-1.5 md:self-end">
+        <div role="tablist" aria-label={pr.typeLabel} className="glass relative flex w-full shrink-0 rounded-full p-1.5 md:w-auto md:self-end">
           {tabs.map((t) => (
             <button
               key={t.id}
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className="relative z-10 rounded-full px-5 py-2.5 text-left sm:px-6"
+              className="relative z-10 flex-1 rounded-full px-4 py-2.5 text-center sm:px-6 md:flex-none md:text-left"
             >
               {tab === t.id && (
                 <motion.span layoutId="tab-pill" className="absolute inset-0 -z-10 rounded-full bg-brand" transition={{ duration: 0.6, ease }} />
               )}
               <span className="block text-sm font-semibold text-paper">{t.label}</span>
-              <span className={`block font-mono text-[0.6rem] uppercase tracking-[0.18em] ${tab === t.id ? "text-paper/80" : "text-mute"}`}>
+              <span className={`block font-mono text-[0.68rem] uppercase tracking-[0.16em] ${tab === t.id ? "text-paper/80" : "text-mute"}`}>
                 {t.meta}
               </span>
             </button>
@@ -192,7 +192,7 @@ export default function Programs() {
         </div>
       </div>
 
-      <div className="mt-14">
+      <div className="mt-10 md:mt-14">
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}

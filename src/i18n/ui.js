@@ -69,7 +69,7 @@ export const ui = {
       allUnits: (n) => `All ${n} units`,
       shortMode: "Online and in person · flexible schedules",
     },
-    campus: { hPre: "Every day is ", hEm: "on set.", reel: "Reel progress" },
+    campus: { hPre: "Every day is ", hEm: "on set.", reel: "Reel progress", more: "See every photo in the gallery" },
     journey: { h1: "From first frame", h2: "to final cut." },
     mentors: {
       h1: "Taught by people",
@@ -221,7 +221,7 @@ export const ui = {
       allUnits: (n) => `ሁሉንም ${n} ክፍሎች ይመልከቱ`,
       shortMode: "በኦንላይን እና በአካል · ተለዋዋጭ የጊዜ ሰሌዳ",
     },
-    campus: { hPre: "በየቀኑ ", hEm: "በቀረጻ ላይ ነን።", reel: "የሪል ሂደት" },
+    campus: { hPre: "በየቀኑ ", hEm: "በቀረጻ ላይ ነን።", reel: "የሪል ሂደት", more: "ሁሉንም ፎቶዎች በጋለሪ ይመልከቱ" },
     journey: { h1: "ከመጀመሪያው ፍሬም", h2: "እስከ መጨረሻው ኤዲት።" },
     mentors: {
       h1: "የሚያስተምሩት",
