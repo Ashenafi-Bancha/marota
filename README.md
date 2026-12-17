@@ -10,6 +10,7 @@ It is a single cinematic landing page, with no accounts, admin area or database:
 - **Programs**: the diploma pathway (choose a level and see its three fields and units) and every short course.
 - **Life at Marota**: a scroll-driven horizontal film strip of campus photos.
 - **Mentors, graduate testimonials, FAQs.**
+- **Projects**: a screening room for the students' films, led by *መንታ ትውልድ (School Life)*, played in a full-screen cinema player from YouTube. Films live in `films` in `src/content/site.js`.
 - **Gallery**: every photo in a filterable mosaic, with a full-screen viewer (arrows, keyboard and swipe).
 - **Contact & admissions**: phone numbers, map, and an enquiry form that emails admissions through [FormSubmit](https://formsubmit.co). There is no backend.
 

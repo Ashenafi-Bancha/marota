@@ -62,7 +62,7 @@ export default function Contact() {
         </div>
       </div>
 
-      <Scene id="contact" index={9} title={t.titles.contact}>
+      <Scene id="contact" index={10} title={t.titles.contact}>
         <SplitReveal
           className={headingClass}
           lines={[k.h1, <span key="s" className="text-brand">{k.h2}</span>]}

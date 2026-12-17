@@ -20,7 +20,7 @@ export default function Voices() {
   const t = testimonials[i];
 
   return (
-    <Scene index={6} title={tr.titles.voices} tone="ink-2">
+    <Scene index={7} title={tr.titles.voices} tone="ink-2">
       <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
 
       <div className="grid gap-12 lg:grid-cols-12">

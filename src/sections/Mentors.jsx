@@ -6,7 +6,7 @@ import { useLang } from "../i18n/LanguageProvider";
 export default function Mentors() {
   const { t, c } = useLang();
   return (
-    <Scene id="mentors" index={5} title={t.titles.mentors}>
+    <Scene id="mentors" index={6} title={t.titles.mentors}>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <SplitReveal

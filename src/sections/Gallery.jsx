@@ -197,7 +197,7 @@ export default function Gallery() {
   const stepBy = useCallback((d) => setOpen((i) => (i + d + shown.length) % shown.length), [shown.length]);
 
   return (
-    <Scene id="gallery" index={8} title={t.titles.gallery} tone="ink-2">
+    <Scene id="gallery" index={9} title={t.titles.gallery} tone="ink-2">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
         <div>
           <SplitReveal className={headingClass} lines={[g.h1, <span key="s" className="text-brand">{g.h2}</span>]} />

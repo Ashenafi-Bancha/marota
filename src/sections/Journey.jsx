@@ -5,7 +5,7 @@ import { useLang } from "../i18n/LanguageProvider";
 export default function Journey() {
   const { t, c } = useLang();
   return (
-    <Scene index={4} title={t.titles.journey} tone="ink-2">
+    <Scene index={5} title={t.titles.journey} tone="ink-2">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SplitReveal

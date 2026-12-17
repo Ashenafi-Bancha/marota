@@ -47,6 +47,7 @@ export const navLinks = [
   { key: "about", label: "About", href: "#about" },
   { key: "programs", label: "Programs", href: "#programs" },
   { key: "campus", label: "Campus", href: "#campus" },
+  { key: "projects", label: "Projects", href: "#projects" },
   { key: "mentors", label: "Mentors", href: "#mentors" },
   { key: "gallery", label: "Gallery", href: "#gallery" },
   { key: "contact", label: "Contact", href: "#contact" },

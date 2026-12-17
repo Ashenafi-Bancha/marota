@@ -9,7 +9,7 @@ export default function Faq() {
   const [open, setOpen] = useState(0);
   const { t, c } = useLang();
   return (
-    <Scene id="faq" index={7} title={t.titles.faq}>
+    <Scene id="faq" index={8} title={t.titles.faq}>
     <div className="grid gap-12 lg:grid-cols-12">
       <div className="lg:col-span-4">
         <SplitReveal className={headingClass} lines={[t.faq.h1, <span key="q" className="text-brand">{t.faq.h2}</span>]} />

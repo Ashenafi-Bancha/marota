@@ -445,6 +445,22 @@ export const amContent = {
     { caption: caption.tona },
   ],
 
+  films: {
+    feature: {
+      kind: "የሃይስኩል ድራማ",
+      year: "2018 ዓ.ም",
+      runtime: "23 ደቂቃ",
+      language: "አማርኛ",
+      synopsis:
+        "ጓደኝነት፣ አፍላ ፍቅር እና የማደግ ፈተናዎች፣ ሁሉም በአንድ ክፍል ውስጥ። በማሮታ ቤተሰብ የተሰራ እና በWollywood Cinema የተለቀቀ የትምህርት ቤት ሕይወት ድራማ።",
+    },
+    extras: [
+      { title: "መንታ ትውልድ · ማስታወቂያ", kind: "ትሬለር" },
+      { title: "መንታ ትውልድ በጊፋታ በዓል", kind: "ከካሜራ ጀርባ" },
+      { title: "ተዋንያኑ በአዲስ ነገር", kind: "በቅርቡ" },
+      { title: "በቀል · ክፍል አንድ", kind: "አጭር ፊልም · የሲኒማ ተማሪዎች" },
+    ],
+  },
   faqs: [
     {
       q: "ከመቀላቀሌ በፊት ልምድ ያስፈልገኛል?",

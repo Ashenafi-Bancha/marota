@@ -5,6 +5,7 @@ import Marquee from "../sections/Marquee";
 import About from "../sections/About";
 import Programs from "../sections/Programs";
 import Campus from "../sections/Campus";
+import Projects from "../sections/Projects";
 import Journey from "../sections/Journey";
 import Mentors from "../sections/Mentors";
 import Voices from "../sections/Voices";
@@ -30,6 +31,7 @@ export default function Home({ ready }) {
       <About />
       <Programs />
       <Campus />
+      <Projects />
       <Journey />
       <Mentors />
       <Voices />

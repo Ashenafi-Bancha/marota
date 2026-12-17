@@ -156,3 +156,27 @@ export const faqs = [
     a: "Call or message admissions, send the form at the bottom of this page, or visit us in Wolaita Sodo. We’ll help you choose a track and a start date.",
   },
 ];
+
+// Projects: films made by the Marota family, played from YouTube
+export const films = {
+  channel: { name: "Wollywood Cinema", url: "https://www.youtube.com/channel/UCm7w4tcvaiykcV4DocSlaeA" },
+  feature: {
+    id: "uI_bu83Ae58",
+    still: "https://i.ytimg.com/vi/a8Duf8knrKI/maxresdefault.jpg",
+    titleAm: "መንታ ትውልድ",
+    title: "School Life",
+    kind: "High-school drama",
+    year: "2025",
+    runtime: "23 min",
+    language: "Amharic",
+    views: "15K+",
+    synopsis:
+      "Friendship, first love and the pressure of growing up, all inside one classroom. A school-life drama made by the Marota family and released on Wollywood Cinema.",
+  },
+  extras: [
+    { id: "a8Duf8knrKI", still: "https://i.ytimg.com/vi/a8Duf8knrKI/hq2.jpg", title: "School Life · Teaser", kind: "Trailer", runtime: "1:27" },
+    { id: "P-VgdB6346U", title: "School Life at Gifaatta", kind: "Behind the scenes", runtime: "9:00" },
+    { id: "6aoZIH1SFZ0", title: "The cast returns", kind: "Coming soon", runtime: "4:24" },
+    { id: "9ChRsBH0jZM", hd: true, title: "Bekel (Revenge) · Part one", kind: "Short film · Cinema students", runtime: "1:47" },
+  ],
+};
