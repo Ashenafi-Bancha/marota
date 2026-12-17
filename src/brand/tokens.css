@@ -1,0 +1,37 @@
+/*
+ * MAROTA BRAND TOKENS
+ * --------------------------------------------------------------
+ * Every colour and typeface on the site comes from this file.
+ * To rebrand, change the values below — nothing else needs editing.
+ * The 3D hero reads the same colours from src/brand/brand.js (keep the
+ * two `brand` values in sync).
+ */
+@theme {
+  /* Surfaces — cinema black */
+  --color-ink: #070707;
+  --color-ink-2: #0f0e0e;
+  --color-ink-3: #181616;
+
+  /* Text */
+  --color-paper: #f5f3f1;
+  --color-mute: #a09a97;
+  --color-dim: #66605d;
+
+  /* Brand — Marota red, from the official film & software poster */
+  --color-brand: #e3141d;
+  --color-brand-soft: #ff4b52;
+  --color-brand-deep: #8e0b10;
+
+  /* Hairlines */
+  --color-line: rgb(245 243 241 / 0.1);
+  --color-line-strong: rgb(245 243 241 / 0.22);
+
+  /* Type: display = statement headlines, serif = the "film" voice,
+     mono = the "software" voice, sans = body copy */
+  --font-display: "Montserrat", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Inter", "Noto Sans Ethiopic", system-ui, sans-serif;
+
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
+}
