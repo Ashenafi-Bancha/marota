@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
+import { useLang } from "../i18n/LanguageProvider";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -30,6 +31,7 @@ function Clapper({ clap }) {
  */
 export default function Scene({ id, index, title, tone = "ink", children, className = "", full = false }) {
   const ref = useRef(null);
+  const { t } = useLang();
   const inView = useInView(ref, { once: true, margin: "-20% 0px" });
   const bg = tone === "ink-2" ? "bg-ink-2" : "bg-ink";
 
@@ -39,7 +41,7 @@ export default function Scene({ id, index, title, tone = "ink", children, classN
         <div className="mx-auto flex max-w-[1280px] items-center gap-4 px-6 py-3 sm:px-10">
           <Clapper clap={inView} />
           <span className="font-mono text-[0.68rem] uppercase tracking-[0.25em] text-brand">
-            Scene {String(index).padStart(2, "0")}
+            {t.scene.scene} {String(index).padStart(2, "0")}
           </span>
           <span className="h-3 w-px bg-line-strong" />
           <motion.span
@@ -51,7 +53,7 @@ export default function Scene({ id, index, title, tone = "ink", children, classN
             {title}
           </motion.span>
           <span className="ml-auto hidden font-mono text-[0.62rem] uppercase tracking-[0.25em] text-dim sm:block">
-            Take 01 · Roll A
+            {t.scene.take}
           </span>
         </div>
       </div>

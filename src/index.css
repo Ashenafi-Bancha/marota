@@ -198,6 +198,10 @@
   to { transform: translateX(-50%); }
 }
 
+/* Blinking text cursor after the motto */
+.caret { animation: caret 1.05s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
 @keyframes rec-blink {
   0%, 55% { opacity: 1; }
   56%, 100% { opacity: 0.15; }
@@ -220,4 +224,14 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Amharic: Ge'ez script has no capitals or italics and needs looser lines */
+html:lang(am) .display {
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+html:lang(am) .italic-serif {
+  font-family: var(--font-sans);
+  font-style: normal;
 }

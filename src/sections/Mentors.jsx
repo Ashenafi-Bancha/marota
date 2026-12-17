@@ -1,25 +1,26 @@
 import Scene from "../components/Scene";
 import TiltCard from "../components/TiltCard";
 import { SplitReveal, FadeUp, headingClass } from "../components/Reveal";
-import { instructors } from "../content/site";
+import { useLang } from "../i18n/LanguageProvider";
 
 export default function Mentors() {
+  const { t, c } = useLang();
   return (
-    <Scene id="mentors" index={5} title="The crew">
+    <Scene id="mentors" index={5} title={t.titles.mentors}>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <SplitReveal
               className={headingClass}
-              lines={["Taught by people", <><span className="text-brand">who do the work.</span></>]}
+              lines={[t.mentors.h1, <span key="e" className="text-brand">{t.mentors.h2}</span>]}
             />
           </div>
           <p className="max-w-sm text-paper/70">
-            Filmmakers, editors, designers and engineers who bring real projects into the classroom.
+            {t.mentors.sub}
           </p>
         </div>
 
         <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
-          {instructors.map((p, i) => (
+          {c.instructors.map((p, i) => (
             <FadeUp key={p.name} delay={(i % 4) * 0.07}>
               <figure className="group">
                 <TiltCard className="!rounded-xl !border-0" max={6}>

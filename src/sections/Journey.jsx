@@ -1,20 +1,21 @@
 import Scene from "../components/Scene";
 import { SplitReveal, FadeUp, headingClass } from "../components/Reveal";
-import { journey } from "../content/site";
+import { useLang } from "../i18n/LanguageProvider";
 
 export default function Journey() {
+  const { t, c } = useLang();
   return (
-    <Scene index={4} title="How you learn" tone="ink-2">
+    <Scene index={4} title={t.titles.journey} tone="ink-2">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SplitReveal
             className={headingClass}
-            lines={["From first frame", <><span className="text-brand">to final cut.</span></>]}
+            lines={[t.journey.h1, <span key="e" className="text-brand">{t.journey.h2}</span>]}
           />
         </div>
         <ol className="lg:col-span-7">
-          {journey.map((step, i) => (
-            <FadeUp as="li" key={step.title} delay={i * 0.08} className="group grid grid-cols-[auto_1fr] gap-6 border-t border-line py-8 last:border-b">
+          {c.journey.map((step, i) => (
+            <FadeUp as="li" key={i} delay={i * 0.08} className="group grid grid-cols-[auto_1fr] gap-6 border-t border-line py-8 last:border-b">
               <span className="font-mono text-sm text-brand">SC.{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className="display text-xl uppercase transition-transform duration-700 group-hover:translate-x-2 sm:text-2xl">{step.title}</h3>

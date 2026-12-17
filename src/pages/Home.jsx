@@ -9,6 +9,7 @@ import Journey from "../sections/Journey";
 import Mentors from "../sections/Mentors";
 import Voices from "../sections/Voices";
 import Faq from "../sections/Faq";
+import Gallery from "../sections/Gallery";
 import Contact from "../sections/Contact";
 import { useSmoothScroll } from "../components/SmoothScroll";
 
@@ -33,6 +34,7 @@ export default function Home({ ready }) {
       <Mentors />
       <Voices />
       <Faq />
+      <Gallery />
       <Contact />
     </main>
   );

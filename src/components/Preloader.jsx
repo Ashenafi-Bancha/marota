@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { brand } from "../brand/brand";
+import { useLang } from "../i18n/LanguageProvider";
 
 const ease = [0.76, 0, 0.24, 1];
 
@@ -8,6 +8,7 @@ const ease = [0.76, 0, 0.24, 1];
 export default function Preloader({ onDone }) {
   const [count, setCount] = useState(3);
   const [visible, setVisible] = useState(true);
+  const { t } = useLang();
 
   useEffect(() => {
     const seen = sessionStorage.getItem("marota-intro");
@@ -72,7 +73,7 @@ export default function Preloader({ onDone }) {
               <span className="display relative text-6xl text-paper">{count}</span>
             </div>
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.4em] text-mute">
-              {brand.shortName} · Film &amp; Software
+              {t.intro}
             </p>
           </motion.div>
         </motion.div>

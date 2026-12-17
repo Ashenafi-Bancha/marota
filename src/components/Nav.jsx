@@ -1,11 +1,44 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { brand, contact, navLinks, socials } from "../brand/brand";
+import { contact, navLinks } from "../brand/brand";
+import SocialIcons from "./SocialIcons";
+import { useLang } from "../i18n/LanguageProvider";
 import { useSmoothScroll } from "./SmoothScroll";
 import Wordmark from "./Wordmark";
 
 const ease = [0.22, 1, 0.36, 1];
+
+/** EN | አማ switch: a sliding red pill marks the current language. */
+function LangSwitch({ className = "" }) {
+  const { lang, setLang, t } = useLang();
+  const options = [
+    { id: "en", label: "EN", name: "English" },
+    { id: "am", label: "አማ", name: "አማርኛ" },
+  ];
+  return (
+    <div role="group" aria-label={t.nav.language} className={`relative flex rounded-full border border-line-strong p-1 ${className}`}>
+      {options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          lang={o.id}
+          onClick={() => setLang(o.id)}
+          aria-pressed={lang === o.id}
+          title={o.name}
+          className={`relative z-10 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-500 ${
+            lang === o.id ? "text-paper" : "text-paper/60 hover:text-paper"
+          }`}
+        >
+          {lang === o.id && (
+            <motion.span layoutId={`lang-pill-${className.includes("menu") ? "m" : "d"}`} className="absolute inset-0 -z-10 rounded-full bg-brand" transition={{ duration: 0.5, ease }} />
+          )}
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -13,6 +46,7 @@ export default function Nav() {
   const { scrollTo } = useSmoothScroll();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { t } = useLang();
   // A red timeline along the top edge shows how far through the film you are
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
@@ -46,11 +80,11 @@ export default function Nav() {
         }`}
       >
         <nav className="mx-auto flex h-18 max-w-[1400px] items-center justify-between px-5 py-3 sm:px-8">
-          <Link to="/" onClick={() => pathname === "/" && scrollTo(0)} className="flex items-center gap-3" aria-label={`${brand.shortName} home`}>
+          <Link to="/" onClick={() => pathname === "/" && scrollTo(0)} className="flex items-center gap-3" aria-label={t.nav.home}>
             <Wordmark />
           </Link>
 
-          <ul className="hidden items-center gap-9 lg:flex">
+          <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
             {navLinks.map((l) => (
               <li key={l.href}>
                 <a
@@ -58,7 +92,7 @@ export default function Nav() {
                   onClick={go(l.href)}
                   className="group relative text-sm text-paper/80 transition hover:text-paper"
                 >
-                  {l.label}
+                  {t.nav.links[l.key]}
                   <span className="absolute -bottom-1 left-0 h-px w-0 bg-brand transition-all duration-500 group-hover:w-full" />
                 </a>
               </li>
@@ -66,14 +100,15 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-3">
-            <a href="#contact" onClick={go("#contact")} className="btn btn-primary hidden !py-2.5 sm:inline-flex">
-              Apply now
+            <LangSwitch className="hidden sm:flex" />
+            <a href="#contact" onClick={go("#contact")} className="btn btn-primary hidden !py-2.5 sm:inline-flex lg:hidden xl:inline-flex">
+              {t.nav.apply}
             </a>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               className="relative grid h-11 w-11 place-items-center rounded-full border border-line-strong lg:hidden"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t.nav.close : t.nav.open}
               aria-expanded={open}
             >
               <span className={`absolute h-px w-5 bg-paper transition duration-500 ${open ? "rotate-45" : "-translate-y-1"}`} />
@@ -103,28 +138,23 @@ export default function Nav() {
                   <motion.a
                     href={l.href}
                     onClick={go(l.href)}
-                    className="display flex items-baseline gap-4 text-5xl"
+                    className="display flex items-baseline gap-4 text-4xl"
                     initial={{ y: "100%" }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.8, ease, delay: 0.15 + i * 0.06 }}
                   >
                     <span className="font-mono text-xs text-brand">0{i + 1}</span>
-                    {l.label}
+                    {t.nav.links[l.key]}
                   </motion.a>
                 </li>
               ))}
             </ul>
             <div className="space-y-4 text-sm text-mute">
+              <LangSwitch className="menu w-max sm:hidden" />
               {contact.phones.map((p) => (
                 <a key={p.href} href={p.href} className="block text-paper">{p.label}</a>
               ))}
-              <div className="flex flex-wrap gap-4">
-                {socials.map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-brand">
-                    {s.label}
-                  </a>
-                ))}
-              </div>
+              <SocialIcons />
             </div>
           </motion.div>
         )}

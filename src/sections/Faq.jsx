@@ -3,21 +3,22 @@ import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import Scene from "../components/Scene";
 import { SplitReveal, headingClass } from "../components/Reveal";
-import { faqs } from "../content/site";
+import { useLang } from "../i18n/LanguageProvider";
 
 export default function Faq() {
   const [open, setOpen] = useState(0);
+  const { t, c } = useLang();
   return (
-    <Scene index={7} title="Questions">
+    <Scene id="faq" index={7} title={t.titles.faq}>
     <div className="grid gap-12 lg:grid-cols-12">
       <div className="lg:col-span-4">
-        <SplitReveal className={headingClass} lines={["Good", <span key="q" className="text-brand">questions.</span>]} />
+        <SplitReveal className={headingClass} lines={[t.faq.h1, <span key="q" className="text-brand">{t.faq.h2}</span>]} />
       </div>
       <div className="lg:col-span-8">
-        {faqs.map((f, i) => {
+        {c.faqs.map((f, i) => {
           const isOpen = open === i;
           return (
-            <div key={f.q} className="border-t border-line last:border-b">
+            <div key={i} className="border-t border-line last:border-b">
               <button
                 type="button"
                 onClick={() => setOpen(isOpen ? -1 : i)}

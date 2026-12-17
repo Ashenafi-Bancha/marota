@@ -4,7 +4,7 @@ import { Clapperboard, Code2, Database, Laptop, MapPin, Monitor, Network, Palett
 import Scene from "../components/Scene";
 import { SplitReveal, FadeUp, headingClass } from "../components/Reveal";
 import TiltCard from "../components/TiltCard";
-import { diplomaLevels, shortCourses } from "../content/site";
+import { useLang } from "../i18n/LanguageProvider";
 
 const icons = {
   network: Network,
@@ -19,6 +19,7 @@ const ease = [0.22, 1, 0.36, 1];
 
 function FieldCard({ course, index }) {
   const [open, setOpen] = useState(false);
+  const { t } = useLang();
   const Icon = icons[course.iconName] || Code2;
   const shown = open ? course.tools : course.tools.slice(0, 5);
   return (
@@ -39,10 +40,10 @@ function FieldCard({ course, index }) {
       <h4 className="display mt-5 text-xl !leading-tight">{course.title}</h4>
       <p className="mt-3 text-sm leading-relaxed text-paper/70">{course.description}</p>
       <ul className="mt-6 space-y-2 border-t border-line pt-5 text-sm text-paper/80">
-        {shown.map((t) => (
-          <li key={t} className="flex gap-3">
+        {shown.map((unit) => (
+          <li key={unit} className="flex gap-3">
             <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand" />
-            {t}
+            {unit}
           </li>
         ))}
       </ul>
@@ -53,7 +54,7 @@ function FieldCard({ course, index }) {
           className="mt-5 inline-flex items-center gap-2 self-start font-mono text-xs uppercase tracking-[0.18em] text-brand"
         >
           <Plus size={14} className={`transition-transform duration-500 ${open ? "rotate-45" : ""}`} />
-          {open ? "Show less" : `All ${course.tools.length} units`}
+          {open ? t.programs.showLess : t.programs.allUnits(course.tools.length)}
         </button>
       )}
     </motion.article>
@@ -62,20 +63,22 @@ function FieldCard({ course, index }) {
 
 function Diploma() {
   const [level, setLevel] = useState(0);
+  const { t, c } = useLang();
+  const diplomaLevels = c.diplomaLevels;
   const current = diplomaLevels[level];
   return (
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="min-w-0 lg:col-span-3">
         <p className="flex items-center gap-2 text-sm text-mute">
-          <MapPin size={15} className="text-brand" /> In person, on campus
+          <MapPin size={15} className="text-brand" /> {t.programs.inPerson}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-paper/70">
-          A five-level diploma pathway in three fields. Start at Level 1 and progress to professional mastery.
+          {t.programs.blurb(diplomaLevels.length)}
         </p>
-        <div role="tablist" aria-label="Diploma level" className="mt-8 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
+        <div role="tablist" aria-label={t.programs.levelLabel} className="mt-8 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
           {diplomaLevels.map((l, i) => (
             <button
-              key={l.level}
+              key={i}
               role="tab"
               aria-selected={i === level}
               onClick={() => setLevel(i)}
@@ -94,9 +97,9 @@ function Diploma() {
 
       <div className="min-w-0 lg:col-span-9">
         <AnimatePresence mode="wait">
-          <motion.div key={current.level} className="grid gap-5 md:grid-cols-3">
+          <motion.div key={level} className="grid gap-5 md:grid-cols-3">
             {current.courses.map((c, i) => (
-              <FieldCard key={c.title} course={c} index={i} />
+              <FieldCard key={i} course={c} index={i} />
             ))}
           </motion.div>
         </AnimatePresence>
@@ -106,16 +109,17 @@ function Diploma() {
 }
 
 function ShortCourses() {
+  const { t, c } = useLang();
   return (
     <div>
       <p className="flex items-center gap-2 text-sm text-mute">
-        <Monitor size={15} className="text-brand" /> Online and in person · flexible schedules
+        <Monitor size={15} className="text-brand" /> {t.programs.shortMode}
       </p>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {shortCourses.map((c, i) => {
+        {c.shortCourses.map((c, i) => {
           const Icon = icons[c.iconName] || Code2;
           return (
-            <FadeUp key={c.title} delay={(i % 3) * 0.08}>
+            <FadeUp key={i} delay={(i % 3) * 0.08}>
               <TiltCard className="h-full p-6">
                 <div className="flex items-start justify-between">
                   <span className="grid h-12 w-12 place-items-center rounded-xl border border-brand/30 bg-brand/10 text-brand">
@@ -128,9 +132,9 @@ function ShortCourses() {
                 <h4 className="display mt-6 text-xl !leading-tight">{c.title}</h4>
                 <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-paper/70">{c.description}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {c.tools.slice(0, 4).map((t) => (
-                    <span key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[0.68rem] text-paper/70">
-                      {t}
+                  {c.tools.slice(0, 4).map((tool) => (
+                    <span key={tool} className="rounded-full border border-line px-3 py-1 font-mono text-[0.68rem] text-paper/70">
+                      {tool}
                     </span>
                   ))}
                   {c.tools.length > 4 && (
@@ -146,27 +150,28 @@ function ShortCourses() {
   );
 }
 
-const tabs = [
-  { id: "diploma", label: "Diploma", meta: `Levels 1–${diplomaLevels.length}` },
-  { id: "short", label: "Short courses", meta: `${shortCourses.length} programs` },
-];
-
 export default function Programs() {
   const [tab, setTab] = useState("diploma");
+  const { t, c } = useLang();
+  const pr = t.programs;
+  const tabs = [
+    { id: "diploma", label: pr.diploma, meta: pr.levelsMeta(c.diplomaLevels.length) },
+    { id: "short", label: pr.short, meta: pr.shortMeta(c.shortCourses.length) },
+  ];
   return (
-    <Scene id="programs" index={2} title="Programs" tone="ink-2">
+    <Scene id="programs" index={2} title={t.titles.programs} tone="ink-2">
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
         <div>
           <SplitReveal
             className={headingClass}
-            lines={["Two ways to learn.", <>One standard: <span className="text-brand">professional.</span></>]}
+            lines={[pr.h1, <>{pr.h2pre}<span className="text-brand">{pr.h2em}</span></>]}
           />
           <p className="mt-5 max-w-lg text-paper/70">
-            Choose a full diploma pathway on campus, or a focused short course online or in person.
+            {pr.sub}
           </p>
         </div>
 
-        <div role="tablist" aria-label="Program type" className="glass relative flex shrink-0 self-start rounded-full p-1.5 md:self-end">
+        <div role="tablist" aria-label={pr.typeLabel} className="glass relative flex shrink-0 self-start rounded-full p-1.5 md:self-end">
           {tabs.map((t) => (
             <button
               key={t.id}

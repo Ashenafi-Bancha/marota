@@ -1,21 +1,34 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Loader2, MapPin, Phone } from "lucide-react";
+import SocialIcons from "../components/SocialIcons";
 import Scene from "../components/Scene";
 import { SplitReveal, FadeUp, headingClass } from "../components/Reveal";
-import { contact, socials, brand } from "../brand/brand";
-import { diplomaLevels, shortCourses } from "../content/site";
+import { contact } from "../brand/brand";
+import * as en from "../content/site";
+import { useLang } from "../i18n/LanguageProvider";
+import { ui } from "../i18n/ui";
 
-const programs = [
-  ...[...new Set(diplomaLevels.flatMap((l) => l.courses.map((c) => c.title)))].map((t) => `Diploma — ${t}`),
-  ...shortCourses.map((c) => `Short course — ${c.title}`),
-  "Not sure yet",
-];
+// Program choices: the label is in the visitor's language, the value sent to
+// admissions is always English so enquiries read the same in the inbox.
+function programOptions(c, t) {
+  const fields = (levels) => [...new Set(levels.flatMap((l) => l.courses.map((x) => x.title)))];
+  const enFields = fields(en.diplomaLevels);
+  const e = ui.en.contact;
+  return [
+    ...fields(c.diplomaLevels).map((f, i) => ({ value: `${e.diplomaPrefix} — ${enFields[i]}`, label: `${t.contact.diplomaPrefix} — ${f}` })),
+    ...c.shortCourses.map((x, i) => ({ value: `${e.shortPrefix} — ${en.shortCourses[i].title}`, label: `${t.contact.shortPrefix} — ${x.title}` })),
+    { value: e.notSure, label: t.contact.notSure },
+  ];
+}
 
 const field =
   "w-full rounded-xl border border-line bg-transparent px-4 py-3.5 text-paper placeholder:text-dim outline-none transition focus:border-brand";
 
 export default function Contact() {
   const [status, setStatus] = useState("idle");
+  const { t, c, lang } = useLang();
+  const k = t.contact;
+  const programs = programOptions(c, t);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -26,7 +39,7 @@ export default function Contact() {
       const res = await fetch(contact.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...data, _subject: `Website enquiry — ${data.program || "General"}` }),
+        body: JSON.stringify({ ...data, language: lang === "am" ? "Amharic" : "English", _subject: `Website enquiry — ${data.program || "General"}` }),
       });
       if (!res.ok) throw new Error("failed");
       setStatus("sent");
@@ -43,22 +56,22 @@ export default function Contact() {
         <div className="marquee-track" style={{ "--marquee-duration": "30s" }}>
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="display flex items-center gap-8 pr-8 text-xl font-black uppercase sm:text-3xl" aria-hidden={i > 0}>
-              Enrollment is open <span className="font-sans text-lg font-bold normal-case sm:text-2xl">ምዝገባ ጀምሯል</span> <span>✦</span>
+              {k.banner} <span className="font-sans text-lg font-bold normal-case sm:text-2xl">{k.bannerAlt}</span> <span>✦</span>
             </span>
           ))}
         </div>
       </div>
 
-      <Scene id="contact" index={8} title="Contact & admissions" tone="ink-2">
+      <Scene id="contact" index={9} title={t.titles.contact}>
         <SplitReveal
           className={headingClass}
-          lines={["Your story", <span key="s" className="text-brand">starts here.</span>]}
+          lines={[k.h1, <span key="s" className="text-brand">{k.h2}</span>]}
         />
 
         <div className="mt-14 grid gap-14 lg:grid-cols-12">
           <FadeUp className="space-y-10 lg:col-span-5">
             <div>
-              <p className="eyebrow">Call admissions</p>
+              <p className="eyebrow">{k.call}</p>
               <div className="mt-4 space-y-1">
                 {contact.phones.map((p) => (
                   <a key={p.href} href={p.href} className="display group flex items-center gap-3 text-2xl transition-colors hover:text-brand sm:text-3xl">
@@ -68,29 +81,23 @@ export default function Contact() {
               </div>
             </div>
             <div>
-              <p className="eyebrow">Visit the campus</p>
+              <p className="eyebrow">{k.visit}</p>
               <a href={contact.mapLink} target="_blank" rel="noreferrer" className="mt-4 flex items-start gap-3 text-xl hover:text-brand">
                 <MapPin size={22} className="mt-1 shrink-0 text-brand" />
                 <span>
-                  {contact.address}
-                  <span className="mt-1 block text-base text-mute">{contact.addressAm}</span>
+                  {k.address}
+                  <span className="mt-1 block text-base text-mute">{k.addressAlt}</span>
                 </span>
               </a>
             </div>
             <div>
-              <p className="eyebrow">Email & social</p>
+              <p className="eyebrow">{k.emailSocial}</p>
               <a href={`mailto:${contact.email}`} className="mt-4 block text-lg hover:text-brand">{contact.email}</a>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {socials.map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="btn btn-ghost !px-4 !py-2 text-sm">
-                    {s.label} <ArrowUpRight size={14} />
-                  </a>
-                ))}
-              </div>
+              <SocialIcons className="mt-5" />
             </div>
             <div className="overflow-hidden rounded-2xl border border-line">
               <iframe
-                title={`Map to ${brand.name}`}
+                title={k.mapTitle}
                 src={contact.mapEmbed}
                 className="h-64 w-full grayscale invert-[0.9] hue-rotate-180 contrast-[0.9]"
                 loading="lazy"
@@ -101,48 +108,48 @@ export default function Contact() {
 
           <FadeUp delay={0.1} className="lg:col-span-7">
             <form onSubmit={submit} className="glass space-y-5 rounded-3xl p-6 sm:p-10">
-              <p className="display text-xl uppercase">Ask about a program</p>
-              <p className="-mt-2 text-sm text-mute">We reply by phone or email, usually within a day.</p>
+              <p className="display text-xl uppercase">{k.formTitle}</p>
+              <p className="-mt-2 text-sm text-mute">{k.reply}</p>
               <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-2 block text-sm text-mute">Full name</span>
-                  <input name="name" required className={field} placeholder="Your name" />
+                  <span className="mb-2 block text-sm text-mute">{k.name}</span>
+                  <input name="name" required className={field} placeholder={k.namePh} />
                 </label>
                 <label className="block">
-                  <span className="mb-2 block text-sm text-mute">Phone</span>
+                  <span className="mb-2 block text-sm text-mute">{k.phone}</span>
                   <input name="phone" type="tel" required className={field} placeholder="09…" />
                 </label>
               </div>
               <label className="block">
-                <span className="mb-2 block text-sm text-mute">Email (optional)</span>
+                <span className="mb-2 block text-sm text-mute">{k.email}</span>
                 <input name="email" type="email" className={field} placeholder="you@example.com" />
               </label>
               <label className="block">
-                <span className="mb-2 block text-sm text-mute">Program of interest</span>
+                <span className="mb-2 block text-sm text-mute">{k.program}</span>
                 <select name="program" className={`${field} appearance-none`} defaultValue="">
-                  <option value="" disabled className="bg-ink">Choose a program</option>
+                  <option value="" disabled className="bg-ink">{k.choose}</option>
                   {programs.map((p) => (
-                    <option key={p} value={p} className="bg-ink">{p}</option>
+                    <option key={p.value} value={p.value} className="bg-ink">{p.label}</option>
                   ))}
                 </select>
               </label>
               <label className="block">
-                <span className="mb-2 block text-sm text-mute">Message</span>
-                <textarea name="message" rows={4} className={field} placeholder="Tell us what you’d like to learn" />
+                <span className="mb-2 block text-sm text-mute">{k.message}</span>
+                <textarea name="message" rows={4} className={field} placeholder={k.messagePh} />
               </label>
               <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full justify-center disabled:opacity-60">
                 {status === "sending" ? (
-                  <><Loader2 size={18} className="animate-spin" /> Sending…</>
+                  <><Loader2 size={18} className="animate-spin" /> {k.sending}</>
                 ) : status === "sent" ? (
-                  <><Check size={18} /> Sent — we’ll be in touch</>
+                  <><Check size={18} /> {k.sent}</>
                 ) : (
-                  <>Send enquiry <ArrowUpRight size={18} /></>
+                  <>{k.send} <ArrowUpRight size={18} /></>
                 )}
               </button>
               {status === "error" && (
                 <p className="text-sm text-brand-soft" role="alert">
-                  Something went wrong. Please call us on {contact.phones[0].label} instead.
+                  {k.error(contact.phones[0].label)}
                 </p>
               )}
             </form>

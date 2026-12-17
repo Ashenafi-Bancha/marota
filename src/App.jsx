@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { SmoothScroll } from "./components/SmoothScroll";
+import { LanguageProvider } from "./i18n/LanguageProvider";
 import Preloader from "./components/Preloader";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -14,6 +15,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <SmoothScroll>
+        <LanguageProvider>
         <Preloader onDone={onDone} />
         <div className="grain-wrap" aria-hidden="true">
           <div className="grain" />
@@ -25,6 +27,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Footer />
+        </LanguageProvider>
       </SmoothScroll>
     </BrowserRouter>
   );

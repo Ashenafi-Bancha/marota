@@ -1,12 +1,13 @@
 // Brand facts and contact details used across the site.
-// Colours for the 3D scene live here too (CSS colours live in tokens.css).
+// Page text in both languages lives in src/i18n (CSS colours live in tokens.css).
 
 export const brand = {
   name: "Marota Film and Software College",
   shortName: "Marota",
   tagline: "Where film meets code.",
-  // "Marota — the wellspring of creativity and technology" (from the official posters)
-  slogan: "The wellspring of creativity and technology",
+  // The official motto, ማሮታ፦ የፈጠራ እና የቴክኖሎጂ መፍለቂያ, means "Marota: the
+  // wellspring of creativity and technology". The English keeps the spring image.
+  slogan: "Where creativity and technology spring to life",
   sloganAm: "ማሮታ – የፈጠራ እና የቴክኖሎጂ መፍለቂያ",
   amharicName: "ማሮታ",
   city: "Wolaita Sodo",
@@ -42,9 +43,11 @@ export const socials = [
 ];
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Programs", href: "#programs" },
-  { label: "Campus", href: "#campus" },
-  { label: "Mentors", href: "#mentors" },
-  { label: "Contact", href: "#contact" },
+  { key: "home", label: "Home", href: "#top" },
+  { key: "about", label: "About", href: "#about" },
+  { key: "programs", label: "Programs", href: "#programs" },
+  { key: "campus", label: "Campus", href: "#campus" },
+  { key: "mentors", label: "Mentors", href: "#mentors" },
+  { key: "gallery", label: "Gallery", href: "#gallery" },
+  { key: "contact", label: "Contact", href: "#contact" },
 ];

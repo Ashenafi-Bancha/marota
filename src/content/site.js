@@ -6,7 +6,6 @@ import Salah from "../assets/instructors/salah.jpg";
 import Wondimagegn from "../assets/instructors/wonde.jpg";
 import Mercy from "../assets/instructors/mercy.jpg";
 
-import TAshenafi from "../assets/testimonials/ashenafi.jpg";
 import TTemesgen from "../assets/testimonials/Temesgen.jpg";
 import TKidest from "../assets/testimonials/Kidst.jpg";
 import TBereket from "../assets/testimonials/berekt.jpg";
@@ -23,6 +22,10 @@ import Building2 from "../assets/marota-building2.jpg";
 import Building3 from "../assets/marota-building3.jpg";
 
 import OnSet from "../assets/about4.jpg";
+import LensPractice from "../assets/about1.jpg";
+import CameraClass from "../assets/about5.jpg";
+import GoldenHour from "../assets/gallery/memory-image.png";
+import Location from "../assets/marota-location.jpg";
 
 import { diplomaLevels, shortCourses } from "./courses.js";
 
@@ -37,8 +40,8 @@ export const disciplines = [
   "Web Development",
   "Databases",
   "Networking",
-  "AI & Machine Learning",
-  "Digital Marketing",
+  "Engineering Software",
+  "Computer Skills",
 ];
 
 export const stats = [
@@ -78,12 +81,6 @@ export const instructors = [
 
 export const testimonials = [
   {
-    quote: "Marota turned my potential into results. Through practical full-stack training and mentorship I went from beginner to employed developer and confident freelancer.",
-    name: "Ashenafi Bancha",
-    role: "Full-Stack Web Developer",
-    img: TAshenafi,
-  },
-  {
     quote: "Hands-on training changed my editing workflow. I now deliver client projects faster and with real confidence.",
     name: "Temesgen",
     role: "Video Editor",
@@ -117,6 +114,28 @@ export const campusFrames = [
   { src: G6, caption: "Studio session" },
   { src: G7, caption: "Mentorship" },
   { src: G8, caption: "Community" },
+];
+
+// Every photo, for the gallery. `size` sets the tile shape in the mosaic:
+// big (2×2), wide (2×1), tall (1×2) or normal (1×1).
+export const galleryCategories = ["All", "On set", "Classes", "People", "Campus"];
+
+export const galleryPhotos = [
+  { src: OnSet, caption: "On set · classroom shoot", category: "On set", size: "big", focus: "65% 50%" },
+  { src: G2, caption: "Graduation day", category: "People", size: "normal" },
+  { src: G3, caption: "Class of creators", category: "People", size: "wide" },
+  { src: CameraClass, caption: "Photography class", category: "On set", size: "tall", focus: "50% 30%" },
+  { src: G1, caption: "On campus", category: "Classes", size: "normal" },
+  { src: G6, caption: "Studio session", category: "Classes", size: "wide" },
+  { src: Building2, caption: "Our home", category: "Campus", size: "tall" },
+  { src: GoldenHour, caption: "Golden-hour crew", category: "On set", size: "wide" },
+  { src: G5, caption: "Behind the lens", category: "People", size: "normal" },
+  { src: LensPractice, caption: "Lens practice", category: "On set", size: "normal" },
+  { src: G4, caption: "In the lab", category: "Classes", size: "wide" },
+  { src: G7, caption: "Mentorship", category: "Classes", size: "wide" },
+  { src: Building3, caption: "Marota, Wolaita Sodo", category: "Campus", size: "wide" },
+  { src: G8, caption: "Community", category: "Classes", size: "wide" },
+  { src: Location, caption: "Tona Market Centre", category: "Campus", size: "wide" },
 ];
 
 export const faqs = [

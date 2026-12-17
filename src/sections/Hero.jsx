@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDownRight } from "lucide-react";
-import { brand } from "../brand/brand";
-import { heroShot } from "../content/site";
+import { useLang } from "../i18n/LanguageProvider";
 import { useSmoothScroll, usePrefersReducedMotion } from "../components/SmoothScroll";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -27,6 +26,10 @@ export default function Hero({ ready }) {
   const section = useRef(null);
   const { scrollTo } = useSmoothScroll();
   const reduced = usePrefersReducedMotion();
+  const { t, c, lang } = useLang();
+  const h = t.hero;
+  const heroShot = c.heroShot;
+  const am = lang === "am";
 
   // Scroll: letterbox bars close in and the picture drifts like a camera tilt
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
@@ -132,40 +135,68 @@ export default function Hero({ ready }) {
         className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col justify-end px-6 pb-[calc(6vh+4.5rem)] sm:px-10 md:justify-center md:pb-0"
       >
         <motion.p className="eyebrow mb-5" variants={appear} initial="hidden" animate={show} custom={0}>
-          {brand.city}, {brand.country}
+          {h.place}
         </motion.p>
 
-        <h1 className="display max-w-4xl text-[clamp(2.4rem,6vw,5.4rem)] font-black uppercase">
-          <span className="block overflow-hidden">
-            <motion.span className="block" variants={rise} initial="hidden" animate={show} custom={0}>
-              Where <span className="text-brand">film</span>
+        <h1 className="display max-w-4xl font-black uppercase">
+          <span className="sr-only">{t.brandName}</span>
+          <span aria-hidden="true" className="block overflow-hidden">
+            <motion.span
+              className={`block text-[clamp(3.2rem,10vw,8.5rem)] ${am ? "leading-[1.05] tracking-normal" : "leading-[0.85] tracking-[-0.045em]"}`}
+              variants={rise}
+              initial="hidden"
+              animate={show}
+              custom={0}
+            >
+              {h.title1}
             </motion.span>
           </span>
-          <span className="block overflow-hidden">
-            <motion.span className="block" variants={rise} initial="hidden" animate={show} custom={1}>
-              meets <span className="text-outline [-webkit-text-stroke:1.5px_var(--color-paper)]">code.</span>
+          <span aria-hidden="true" className="mt-2 block overflow-hidden">
+            <motion.span className="block text-[clamp(1.05rem,2.6vw,2.3rem)] leading-tight tracking-[-0.01em]" variants={rise} initial="hidden" animate={show} custom={1}>
+              <span className="text-brand">{h.film}</span> {h.and}{" "}
+              <span className="text-outline [-webkit-text-stroke:1px_var(--color-paper)]">{h.software}</span> {h.college}
             </motion.span>
           </span>
         </h1>
 
+        {/* The motto, from ማሮታ፦ የፈጠራ እና የቴክኖሎጂ መፍለቂያ: creativity set like a film
+            title, technology typed like code */}
         <motion.p
-          className="mt-6 max-w-lg text-base leading-relaxed text-paper/80 sm:text-[1.05rem]"
+          className="mt-7 max-w-2xl text-[clamp(1.25rem,2.4vw,1.9rem)] leading-snug"
           variants={appear}
           initial="hidden"
           animate={show}
           custom={1}
         >
-          Diploma and short-course training in cinematography, editing, design, web development and
-          networking — taught hands-on, on set and at the keyboard.
+          {h.motto.pre && <span className="text-paper/85">{h.motto.pre}</span>}
+          <span className={`text-paper ${am ? "font-semibold" : "italic-serif text-[1.12em]"}`}>{h.motto.a}</span>
+          <span className="text-paper/85">{h.motto.mid}</span>
+          <span className={`whitespace-nowrap text-brand ${am ? "font-semibold" : "font-mono text-[0.82em] tracking-tight"}`}>
+            {h.motto.b}<span className="caret ml-1 inline-block h-[0.95em] w-[0.45em] translate-y-[0.12em] bg-brand" aria-hidden="true" />
+          </span>
+          <span className="text-paper/85">{h.motto.post}</span>
+        </motion.p>
+        <motion.p className="mt-2 text-sm text-paper/60" variants={appear} initial="hidden" animate={show} custom={2}>
+          {h.mottoSub}
         </motion.p>
 
-        <motion.div className="mt-8 flex flex-wrap gap-3" variants={appear} initial="hidden" animate={show} custom={2}>
+        <motion.p
+          className="mt-6 max-w-lg text-base leading-relaxed text-paper/75"
+          variants={appear}
+          initial="hidden"
+          animate={show}
+          custom={2}
+        >
+          {h.intro}
+        </motion.p>
+
+        <motion.div className="mt-8 flex flex-wrap gap-3" variants={appear} initial="hidden" animate={show} custom={3}>
           <a href="#programs" onClick={(e) => { e.preventDefault(); scrollTo("#programs"); }} className="btn btn-primary group">
-            Explore programs
+            {h.cta1}
             <ArrowDownRight size={17} className="transition-transform duration-500 group-hover:-rotate-45" />
           </a>
           <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }} className="btn btn-ghost">
-            Visit the campus
+            {h.cta2}
           </a>
         </motion.div>
       </motion.div>

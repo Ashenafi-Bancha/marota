@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 import Scene from "../components/Scene";
 import { SplitReveal, headingClass } from "../components/Reveal";
-import { campusFrames } from "../content/site";
+import { useLang } from "../i18n/LanguageProvider";
 
 function Sprockets() {
   return (
@@ -41,6 +41,7 @@ export default function Campus() {
   const section = useRef(null);
   const track = useRef(null);
   const [distance, setDistance] = useState(0);
+  const { t, c } = useLang();
 
   useLayoutEffect(() => {
     const measure = () => {
@@ -66,18 +67,18 @@ export default function Campus() {
   const skew = useSpring(useTransform(velocity, [-2, 0, 2], [6, 0, -6], { clamp: true }), { stiffness: 200, damping: 30 });
 
   return (
-    <Scene id="campus" index={3} title="Life at Marota" full>
+    <Scene id="campus" index={3} title={t.titles.campus} full>
     <div ref={section} className="relative" style={{ height: `calc(100vh + ${distance}px)` }}>
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-10 flex w-full max-w-[1280px] items-end justify-between gap-6 px-6 sm:px-10">
           <div>
             <SplitReveal
               className={headingClass}
-              lines={[<>Every day is <span className="text-brand">on set.</span></>]}
+              lines={[<>{t.campus.hPre}<span className="text-brand">{t.campus.hEm}</span></>]}
             />
           </div>
           <div className="hidden w-48 md:block">
-            <p className="mb-3 text-right font-mono text-[0.65rem] uppercase tracking-[0.25em] text-mute">Reel progress</p>
+            <p className="mb-3 text-right font-mono text-[0.65rem] uppercase tracking-[0.25em] text-mute">{t.campus.reel}</p>
             <div className="h-px w-full bg-line">
               <motion.div className="h-px bg-brand" style={{ width: bar }} />
             </div>
@@ -88,8 +89,8 @@ export default function Campus() {
           <div className="bg-[#111]">
             <Sprockets />
             <div className="flex gap-6 px-6 py-3">
-              {campusFrames.map((f, i) => (
-                <Frame key={f.caption} frame={f} i={i} />
+              {c.campusFrames.map((f, i) => (
+                <Frame key={i} frame={f} i={i} />
               ))}
             </div>
             <Sprockets />

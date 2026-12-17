@@ -1,24 +1,26 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Scene from "../components/Scene";
-import { testimonials } from "../content/site";
+import { useLang } from "../i18n/LanguageProvider";
 
 const ease = [0.22, 1, 0.36, 1];
 
 export default function Voices() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const { t: tr, c } = useLang();
+  const testimonials = c.testimonials;
 
   useEffect(() => {
     if (paused) return undefined;
     const id = setTimeout(() => setI((v) => (v + 1) % testimonials.length), 7000);
     return () => clearTimeout(id);
-  }, [i, paused]);
+  }, [i, paused, testimonials.length]);
 
   const t = testimonials[i];
 
   return (
-    <Scene index={6} title="Graduates" tone="ink-2">
+    <Scene index={6} title={tr.titles.voices} tone="ink-2">
       <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
 
       <div className="grid gap-12 lg:grid-cols-12">
@@ -46,7 +48,7 @@ export default function Voices() {
           </div>
         </div>
 
-        <div className="flex gap-3 self-end lg:col-span-3 lg:flex-col" role="tablist" aria-label="Choose a testimonial">
+        <div className="flex gap-3 self-end lg:col-span-3 lg:flex-col" role="tablist" aria-label={tr.voices.choose}>
           {testimonials.map((x, idx) => (
             <button
               key={x.name}
