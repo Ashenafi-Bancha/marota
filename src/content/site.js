@@ -104,13 +104,7 @@ export const testimonials = [
 ];
 
 // Hero slideshow — real Marota photos, widest/sharpest first
-export const heroSlides = [
-  { src: OnSet, alt: "On set · classroom shoot", focus: "65% 50%", pan: "left" },
-  { src: G3, alt: "Class of creators", focus: "center" },
-  { src: G1, alt: "Campus life", focus: "center", pan: "left" },
-  { src: G4, alt: "In the lab", focus: "center" },
-  { src: G2, alt: "Graduation day", focus: "50% 35%", pan: "left" },
-];
+export const heroShot = { src: OnSet, alt: "On set · classroom shoot", focus: "65% 50%" };
 
 export const campusFrames = [
   { src: G2, caption: "Graduation day" },

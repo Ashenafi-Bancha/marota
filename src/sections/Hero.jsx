@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDownRight } from "lucide-react";
 import { brand } from "../brand/brand";
-import { heroSlides } from "../content/site";
+import { heroShot } from "../content/site";
 import { useSmoothScroll, usePrefersReducedMotion } from "../components/SmoothScroll";
 
 const ease = [0.22, 1, 0.36, 1];
-const SLIDE_MS = 6500;
+// One continuous camera move: a slow pull-back with a sideways drift, then back in
+const MOVE_S = 22;
 
 function Timecode() {
   const [t, setT] = useState(0);
@@ -24,16 +25,8 @@ function Timecode() {
 
 export default function Hero({ ready }) {
   const section = useRef(null);
-  const [index, setIndex] = useState(0);
   const { scrollTo } = useSmoothScroll();
   const reduced = usePrefersReducedMotion();
-
-  // Slideshow: a slow push-in on each frame, then a cross-dissolve to the next
-  useEffect(() => {
-    if (reduced) return undefined;
-    const id = setTimeout(() => setIndex((i) => (i + 1) % heroSlides.length), SLIDE_MS);
-    return () => clearTimeout(id);
-  }, [index, reduced]);
 
   // Scroll: letterbox bars close in and the picture drifts like a camera tilt
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
@@ -62,7 +55,6 @@ export default function Hero({ ready }) {
     hidden: { opacity: 0, y: 14 },
     show: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.9, ease, delay: 0.7 + i * 0.1 } }),
   };
-  const slide = heroSlides[index];
 
   return (
     <section
@@ -73,26 +65,30 @@ export default function Hero({ ready }) {
     >
       {/* The picture */}
       <motion.div className="absolute inset-[-3%]" style={{ y: imgY, rotateX: rx, rotateY: ry }}>
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={slide.src}
-            className="absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.6, ease: "easeInOut" }}
-          >
-            <motion.img
-              src={slide.src}
-              alt={slide.alt}
-              className="h-full w-full object-cover [filter:saturate(.7)_contrast(1.12)_brightness(.62)]"
-              style={{ objectPosition: slide.focus || "center" }}
-              initial={{ scale: 1.16, x: slide.pan === "left" ? "2%" : "-2%" }}
-              animate={{ scale: 1.02, x: "0%" }}
-              transition={{ duration: SLIDE_MS / 1000 + 1.6, ease: "linear" }}
-            />
-          </motion.div>
-        </AnimatePresence>
+        <motion.img
+          src={heroShot.src}
+          alt={heroShot.alt}
+          fetchPriority="high"
+          className="h-full w-full object-cover [filter:saturate(.7)_contrast(1.12)_brightness(.62)]"
+          style={{ objectPosition: heroShot.focus }}
+          initial={{ scale: 1.22, x: "3%", y: "1.5%", opacity: 0 }}
+          animate={
+            reduced
+              ? { scale: 1.04, x: "0%", y: "0%", opacity: 1 }
+              : {
+                  scale: [1.22, 1.04],
+                  x: ["3%", "-2.5%"],
+                  y: ["1.5%", "-1%"],
+                  opacity: 1,
+                  transition: {
+                    scale: { duration: MOVE_S, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
+                    x: { duration: MOVE_S, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
+                    y: { duration: MOVE_S * 0.8, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" },
+                    opacity: { duration: 1.8, ease: "easeOut" },
+                  },
+                }
+          }
+        />
       </motion.div>
 
       {/* Colour grade: crushed blacks, red light leak, vignette, anamorphic flare */}
@@ -125,14 +121,8 @@ export default function Hero({ ready }) {
           <span className="hidden md:inline">4K · 24fps · ISO 800</span>
         </div>
         <div className="absolute bottom-4 right-14 flex items-center gap-4 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-paper/75">
-          <AnimatePresence mode="wait">
-            <motion.span key={slide.alt} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              {slide.alt}
-            </motion.span>
-          </AnimatePresence>
-          <span className="text-brand">
-            {String(index + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")}
-          </span>
+          <span>{heroShot.alt}</span>
+          <span className="text-brand">Sc.01 · Tk.01</span>
         </div>
       </motion.div>
 
@@ -180,29 +170,6 @@ export default function Hero({ ready }) {
         </motion.div>
       </motion.div>
 
-      {/* Slide progress — like a scrubber on a monitor */}
-      <div className="absolute bottom-[calc(6vh+1.25rem)] left-6 z-30 flex gap-2 sm:left-10 md:bottom-auto md:left-auto md:right-10 md:top-1/2 md:-translate-y-1/2 md:flex-col">
-        {heroSlides.map((s, i) => (
-          <button
-            key={s.src}
-            type="button"
-            onClick={() => setIndex(i)}
-            aria-label={`Show photo ${i + 1}: ${s.alt}`}
-            className="relative h-[3px] w-8 overflow-hidden bg-paper/25 md:h-8 md:w-[3px]"
-          >
-            {i === index && !reduced && (
-              <motion.span
-                key={index}
-                className="absolute inset-0 origin-top-left bg-brand"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
-              />
-            )}
-            {i < index && <span className="absolute inset-0 bg-paper/60" />}
-          </button>
-        ))}
-      </div>
     </section>
   );
 }
