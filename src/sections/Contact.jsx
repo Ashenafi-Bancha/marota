@@ -56,7 +56,7 @@ export default function Contact() {
         <div className="marquee-track" style={{ "--marquee-duration": "30s" }}>
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="display flex items-center gap-8 pr-8 text-xl font-black uppercase sm:text-3xl" aria-hidden={i > 0}>
-              {k.banner} <span className="font-sans text-lg font-bold normal-case sm:text-2xl">{k.bannerAlt}</span> <span>✦</span>
+              {k.banner} {k.bannerAlt && <span className="font-sans text-lg font-bold normal-case sm:text-2xl">{k.bannerAlt}</span>} <span>✦</span>
             </span>
           ))}
         </div>
@@ -86,7 +86,7 @@ export default function Contact() {
                 <MapPin size={20} className="mt-1 shrink-0 text-brand" />
                 <span>
                   {k.address}
-                  <span className="mt-1 block text-base text-mute">{k.addressAlt}</span>
+                  {k.addressAlt && <span className="mt-1 block text-base text-mute">{k.addressAlt}</span>}
                 </span>
               </a>
             </div>
