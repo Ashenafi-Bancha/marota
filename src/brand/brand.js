@@ -7,7 +7,7 @@ export const brand = {
   tagline: "Where film meets code.",
   // The official motto, ማሮታ፦ የፈጠራ እና የቴክኖሎጂ መፍለቂያ, means "Marota: the
   // wellspring of creativity and technology". The English keeps the spring image.
-  slogan: "Where creativity and technology spring to life",
+  slogan: "Where creativity meets technology",
   sloganAm: "ማሮታ – የፈጠራ እና የቴክኖሎጂ መፍለቂያ",
   amharicName: "ማሮታ",
   city: "Wolaita Sodo",

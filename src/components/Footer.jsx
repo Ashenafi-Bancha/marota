@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="md:col-span-5">
           <Wordmark size="lg" nameOnly />
           <p className="mt-6 max-w-sm text-paper/80">{f.slogan}</p>
-          <p className="mt-1 text-sm text-mute">{f.sloganAlt}</p>
+          {f.sloganAlt && <p className="mt-1 text-sm text-mute">{f.sloganAlt}</p>}
           <SocialIcons className="mt-7" />
         </div>
         <div className="md:col-span-3">

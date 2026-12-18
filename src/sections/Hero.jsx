@@ -218,9 +218,11 @@ export default function Hero({ ready }) {
           </span>
           <span className="text-paper/85">{h.motto.post}</span>
         </motion.p>
-        <motion.p className="mt-2 text-sm text-paper/60" variants={appear} initial="hidden" animate={show} custom={2}>
-          {h.mottoSub}
-        </motion.p>
+        {h.mottoSub && (
+          <motion.p className="mt-2 text-sm text-paper/60" variants={appear} initial="hidden" animate={show} custom={2}>
+            {h.mottoSub}
+          </motion.p>
+        )}
 
         <motion.p
           className="mt-6 max-w-lg text-base leading-relaxed text-paper/75"

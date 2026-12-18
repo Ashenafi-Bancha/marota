@@ -35,8 +35,8 @@ export const ui = {
       and: "&",
       software: "Software",
       college: "College",
-      motto: { pre: "Where ", a: "creativity", mid: " and ", b: "technology", post: " spring to life." },
-      mottoSub: "ማሮታ፦ የፈጠራ እና የቴክኖሎጂ መፍለቂያ",
+      motto: { pre: "Where ", a: "creativity", mid: " meets ", b: "technology", post: "." },
+      mottoSub: "",
       intro:
         "Diploma and short-course training in cinematography, editing, design, web development and networking, taught hands-on, on set and at the keyboard.",
       cta1: "Explore programs",
@@ -139,8 +139,8 @@ export const ui = {
       notSure: "Not sure yet",
     },
     footer: {
-      slogan: "Where creativity and technology spring to life.",
-      sloganAlt: "ማሮታ፦ የፈጠራ እና የቴክኖሎጂ መፍለቂያ",
+      slogan: "Where creativity meets technology.",
+      sloganAlt: "",
       explore: "Explore",
       follow: "Follow",
       admissions: "Admissions",
@@ -204,7 +204,7 @@ export const ui = {
       software: "ሶፍትዌር",
       college: "ኮሌጅ",
       motto: { pre: "", a: "የፈጠራ", mid: " እና ", b: "የቴክኖሎጂ", post: " መፍለቂያ" },
-      mottoSub: "Where creativity and technology spring to life.",
+      mottoSub: "",
       intro:
         "በሲኒማቶግራፊ፣ በኤዲቲንግ፣ በዲዛይን፣ በዌብ ዴቨሎፕመንት እና በኔትወርኪንግ የዲፕሎማ እና የአጭር ጊዜ ስልጠናዎች፤ በተግባር፣ በቀረጻ ቦታ እና በኮምፒውተር ላይ።",
       cta1: "ፕሮግራሞቹን ይመልከቱ",
@@ -308,7 +308,7 @@ export const ui = {
     },
     footer: {
       slogan: "ማሮታ፦ የፈጠራ እና የቴክኖሎጂ መፍለቂያ",
-      sloganAlt: "Where creativity and technology spring to life.",
+      sloganAlt: "",
       explore: "ይቃኙ",
       follow: "ይከተሉን",
       admissions: "ምዝገባ",
